@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan & Dine - Contact & Support</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+
+            <div class="brand">
+                <img src="images/logo.png" alt="Knife and Fork" class="logo-icon">
+
+                <div class="logo">
+                    <h1>SCAN</h1>
+                    <span>&</span>
+                    <h1>DINE</h1>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../contact-support/index.html">Contact</a>
+                <a href="../menu/index.html">Menu</a>
+                <a href="../cart/index.html">Cart 🛒</a>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="info-section">
+            <h2>Guest Support &amp; Dining Info</h2>
+
+            <div class="detail-item">
+                <h3>Table Ordering &amp; Digital Menu</h3>
+                <p>
+                    Scan your table code, browse dishes by category or smart filters, view full ingredients,
+                    and build your order directly in your cart before sending it to the kitchen.
+                </p>
+                <p>
+                    <strong>How It Works:</strong> Open the menu, add dishes to your cart, review your items on
+                    the Cart page, and call a server anytime if you need assistance at your table.
+                </p>
+                <p>
+                    <strong>Support Desk:</strong> Available daily during restaurant hours for ordering help and
+                    table requests.
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Allergens, Dietary &amp; Special Requests</h3>
+                <p>
+                    We want every guest to dine comfortably. Use the dish details view to check ingredients, and
+                    let us know about allergies, spice preferences, or special group seating requests.
+                </p>
+                <p>
+                    <strong>What to Share:</strong> Specific food allergies, vegetarian or light options, and
+                    estimated arrival time for group tables.
+                </p>
+                <p>
+                    <strong>Response Time:</strong> Messages submitted here are logged right away and answered by
+                    our team within 1 business day.
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Events, Catering &amp; Feedback</h3>
+                <p>
+                    Planning a family dinner, birthday gathering, or small catering order? Reach out through the
+                    form below or share honest feedback about your recent Scan &amp; Dine visit.
+                </p>
+                <p>
+                    <strong>Good to Include:</strong> Preferred date, approximate guest count, and any menu
+                    favorites you want featured.
+                </p>
+                <p>
+                    <strong>Direct Line:</strong> You can also call or email us using the contact details in the
+                    footer below.
+                </p>
+            </div>
+        </section>
+        <section class="hours-section">
+            <h2>Opening Hours <span id="openStatusBadge" class="status-badge"></span></h2>
+            <p><strong>Monday – Thursday:</strong> 10:00 AM – 10:00 PM</p>
+            <p><strong>Friday – Saturday:</strong> 10:00 AM – 11:30 PM</p>
+            <p><strong>Sunday:</strong> 12:00 PM – 10:00 PM</p>
+        </section>
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <details class="faq-item">
+                <summary>How do I place an order from my table?</summary>
+                <p>Open the Menu page, browse or filter dishes, click Add to Cart on your picks, and review your items in the Cart page.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I check dish ingredients before ordering?</summary>
+                <p>Yes, click View Details on any dish card to open the details window and see its ingredients before adding it to your cart.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Where is my feedback saved?</summary>
+                <p>When you submit the form on this page, your message is validated, reset, and saved locally in JSON format in your browser.</p>
+            </details>
+        </section>
+        <section class="contact-section">
+            <h2>Contact Us &amp; Send Feedback</h2>
+            <p>Have a question, special dining request, or feedback? Fill out the form below and we'll get back to you soon.</p>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                    <small>We'll use this to reply to your message or question.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic">Reason for Contact</label>
+                    <select id="topic" name="topic">
+                        <option value="">-- Select a Topic --</option>
+                        <option value="feedback">Dish &amp; Service Feedback</option>
+                        <option value="order-help">Menu &amp; Order Support</option>
+                        <option value="allergies">Allergens &amp; Dietary Info</option>
+                        <option value="events">Group Dining &amp; Catering</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message or Feedback</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Share your feedback, question, or dietary notes..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="terms" name="terms">
+                    <label for="terms">I agree to the terms and conditions and privacy policy</label>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">Send Message</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <div id="feedbackModal" class="modal" aria-hidden="true">
+        <div class="modal-panel">
+            <button id="closeFeedbackModal" class="modal-close" type="button" aria-label="Close message">&times;</button>
+            <p class="section-kicker" id="modalFeedbackKicker">NOTICE</p>
+            <h2 id="modalFeedbackTitle"></h2>
+            <p id="modalFeedbackText"></p>
+        </div>
+    </div>
+
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>SCAN &amp; DINE</h3>
+                <p>Fresh dishes, quick table ordering, and smart menu browsing.</p>
+            </div>
+
+            <div class="footer-info">
+                <p><strong>Address:</strong> 124 Harbor Street, Downtown</p>
+                <p><strong>Location:</strong> Beirut, Lebanon</p>
+                <p><strong>Phone:</strong> <a href="tel:+9611234567">+961 1 234 567</a></p>
+                <p><strong>Email:</strong> <a href="mailto:hello@scananddine.com">hello@scananddine.com</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Scan &amp; Dine. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
