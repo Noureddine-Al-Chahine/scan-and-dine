@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Scan & Dine</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+
+            <div class="brand">
+                <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
+
+                <div class="logo">
+                    <h1>SCAN</h1>
+                    <span>&</span>
+                    <h1>DINE</h1>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart 🛒</a>
+            </div>
+        </nav>
+    </header>
+    <main class="cart-container">
+
+        <div class="page-heading">
+            <p class="category">YOUR ORDER</p>
+            <h2>Shopping Cart 🛒</h2>
+            <p class="subtitle">
+                Review your delicious choices before placing your order!
+            </p>
+        </div>
+
+        <div class="cart-layout">
+
+            <!-- LEFT SIDE: SHOPPING CART ITEMS -->
+            <section class="cart-items">
+
+                <h3>Your Items</h3>
+
+                <div id="cartItems">
+                    <!-- JavaScript will add items here -->
+                </div>
+
+            </section>
+
+            <!-- RIGHT SIDE: ORDER SUMMARY -->
+            <section class="order-summary">
+
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="grandTotal">$0.00</span>
+                </div>
+
+                <!-- TABLE NUMBER -->
+                <div class="table-section">
+
+                    <label for="tableNumber">Table Number</label>
+
+                    <input type="number" id="tableNumber" min="1" placeholder="Enter your table number">
+
+                </div>
+
+                <!-- CONFIRM ORDER -->
+                <button id="confirmOrder" type="button">
+                    Confirm Order
+                </button>
+
+            </section>
+
+        </div>
+    </main>
+    <footer>
+        <p>© 2026 Scan & Dine | Made with Love, Just for You!</p>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+
+</html>

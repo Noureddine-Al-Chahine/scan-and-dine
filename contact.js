@@ -13,7 +13,6 @@ function showFeedbackModal(kicker, title, message) {
 }
 
 function closeFeedbackModal() {
-    closeFeedbackModalBtn.blur();
     feedbackModal.classList.remove("open");
     feedbackModal.setAttribute("aria-hidden", "true");
 }
@@ -33,17 +32,26 @@ document.addEventListener("keydown", function (event) {
 });
 
 function loadFeedback() {
-    let saved = localStorage.getItem(feedbackKey);
-
-    if (saved !== null) {
-        return JSON.parse(saved);
+    try {
+        const raw = localStorage.getItem(feedbackKey);
+        if (raw === null) return [];
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data)) return [];
+        return data;
+    } catch (error) {
+        console.error("Unable to restore feedback:", error);
+        return [];
     }
-
-    return [];
 }
 
 function saveFeedback(list) {
-  localStorage.setItem(feedbackKey, JSON.stringify(list));
+  try {
+        localStorage.setItem(feedbackKey, JSON.stringify(list));
+        return true;
+    } catch (error) {
+        console.error("Unable to save feedback:", error);
+        return false;
+    }
 }
 
 form.addEventListener("submit", function (event) {

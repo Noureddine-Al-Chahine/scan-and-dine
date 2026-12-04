@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scan & Dine - Digital Menu</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="menu.css">
+    <script src="menu.js" defer></script>
 </head>
 
 <body>
@@ -14,7 +14,7 @@
         <nav class="navbar">
 
             <div class="brand">
-                <img src="images/logo.png" alt="Knife and Fork" class="logo-icon">
+                <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
 
                 <div class="logo">
                     <h1>SCAN</h1>
@@ -24,23 +24,26 @@
             </div>
 
             <div class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../contact-support/index.html">Contact</a>
-                <a href="../menu/index.html">Menu</a>
-                <a href="../cart/index.html">Cart 🛒</a>
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart 🛒</a>
             </div>
         </nav>
     </header>
 
     <main class="menu-container">
         <section class="search-section">
-            <input type="text" id="search-input" placeholder="Search for dishes...">
-                <div class="categories">
-                    <button type="button" class="cat-btn active" data-category="all">All</button>
-                    <button type="button" class="cat-btn" data-category="mains">Main Dishes</button>
-                    <button type="button" class="cat-btn" data-category="sides">Sides & Salads</button>
-                    <button type="button" class="cat-btn" data-category="drinks">Drinks & Desserts</button>
-                </div>
+            <label for="search-input">Search dishes:</label>
+            <input type="text" id="search-input" placeholder="e.g. pasta">
+            <p id="statusMessage" class="status-message" role="status"></p>
+            <div class="categories">
+                <button type="button" class="cat-btn active" data-category="all">All</button>
+                <button type="button" class="cat-btn" data-category="mains">Main Dishes</button>
+                <button type="button" class="cat-btn" data-category="sides">Sides & Salads</button>
+                <button type="button" class="cat-btn" data-category="drinks">Drinks & Desserts</button>
+            </div>
+            <p id="noResults" class="empty-message" style="display:none">No matching dishes.</p>
         </section>
         <section id="menu" class="menu-section" aria-labelledby="menuHeading">
             <div class="section-heading">

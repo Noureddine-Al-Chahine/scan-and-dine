@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Details | Scan & Dine</title>
+    <link rel="stylesheet" href="details.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="brand">
+                <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
+
+                <div class="logo">
+                    <h1>SCAN</h1>
+                    <span>&</span>
+                    <h1>DINE</h1>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart 🛒</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="food-container">
+
+        <!-- LEFT SIDE: FOOD IMAGE -->
+        <section class="food-left">
+
+            <p class="category">CHEF'S SPECIAL</p>
+
+            <div class="food-image">
+                <img id="foodImage" src="images/burger.jpg" alt="Delicious Burger">
+            </div>
+
+        </section>
+
+        <!-- RIGHT SIDE: FOOD INFORMATION -->
+        <section class="food-information">
+
+            <h2 id="foodName">
+                The Ultimate Cheesy Smash Burger
+            </h2>
+
+            <p class="description" id="foodDescription">
+                A mouthwatering, juicy beef burger loaded with melted
+                cheddar cheese, fresh vegetables, and our signature sauce,
+                served with crispy golden fries.
+            </p>
+
+            <h3 class="price" id="foodPrice">$12.99</h3>
+            <!-- INGREDIENTS -->
+            <div class="details-box">
+
+                <img src="images/ing icon.png" alt="Ingredients Icon" class="details-icon">
+
+                <div class="details-text">
+                    <h3>Ingredients</h3>
+                    <p id="foodIngredients">
+                        Beef patty, cheddar cheese, sesame seed bun,
+                        lettuce, tomatoes, red onions, pickles,
+                        and signature burger sauce.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ALLERGEN INFORMATION -->
+            <div class="details-box">
+
+                <img src="images/all icon.png" alt="Allergen Warning Icon" class="details-icon">
+
+                <div class="details-text">
+                    <h3>Food Allergens</h3>
+                    <p id="foodAllergens">
+                        Contains gluten, dairy, and eggs.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="customization">
+                <h3>Customize Your Meal</h3>
+
+                <label>
+                    <input type="checkbox" value="Extra Cheese" data-price="1.50">
+
+                    Extra Cheese
+                    <span class="extra-price">+$1.50</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Extra Patty" data-price="3.00">
+
+                    Extra Patty
+                    <span class="extra-price">+$3.00</span>
+                </label>
+
+                <label>
+                    <input type="checkbox" value="Extra Sauce" data-price="0.75">
+
+                    Extra Sauce
+                    <span class="extra-price">+$0.75</span>
+                </label>
+                <label>
+                    <input type="checkbox" value="No Onions" data-price="0">
+
+                    No Onions
+                </label>
+            </div>
+            <div class="quantity-section">
+                <h3>Quantity</h3>
+
+                <div class="quantity-controls">
+                    <button id="decrease">−</button>
+                    <span id="quantity">1</span>
+                    <button id="increase">+</button>
+                </div>
+            </div>
+
+            <div class="order-section">
+                <h2>Total: <span id="totalPrice">$12.99</span></h2>
+                <button id="addToCart">Add to Cart 🛒</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Scan & Dine | Made with Love, Just for You!</p>
+    </footer>
+
+    <script src="details.js"></script>
+
+</body>
+
+</html>
