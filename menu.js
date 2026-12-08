@@ -36,75 +36,71 @@ function renderDishes() {
     for (let i = 0; i < dishes.length; i++) {
         let dish = dishes[i];
 
-        if (selectedCategory === "all" || dish.category === selectedCategory)
-            shown++;
-        
-        if(dish.name.toLowerCase().includes(searchText))
+        if ((selectedCategory === "all" || dish.category === selectedCategory) && dish.name.toLowerCase().includes(searchText)) {
             shown++;
 
-        let card = document.createElement("article");
-        card.className = "menu-card";
+            let card = document.createElement("article");
+            card.className = "menu-card";
 
-        let image = document.createElement("img");
-        image.src = dish.image;
-        image.alt = dish.name;
+            let image = document.createElement("img");
+            image.src = dish.image;
+            image.alt = dish.name;
 
-        let body = document.createElement("div");
-        body.className = "menu-card-body";
+            let body = document.createElement("div");
+            body.className = "menu-card-body";
 
-        let title = document.createElement("h3");
-        title.className = "menu-card-title";
-        title.textContent = dish.name;
+            let title = document.createElement("h3");
+            title.className = "menu-card-title";
+            title.textContent = dish.name;
 
-        let price = document.createElement("p");
-        price.className = "menu-card-price";
-        price.textContent = dish.price;
+            let price = document.createElement("p");
+            price.className = "menu-card-price";
+            price.textContent = dish.price;
 
-        let actions = document.createElement("div");
-        actions.className = "menu-card-actions";
+            let actions = document.createElement("div");
+            actions.className = "menu-card-actions";
 
-        let detailsBtn = document.createElement("button");
-        detailsBtn.type = "button";
-        detailsBtn.className = "menu-btn menu-btn-secondary";
-        detailsBtn.textContent = "View Details";
+            let detailsBtn = document.createElement("button");
+            detailsBtn.type = "button";
+            detailsBtn.className = "menu-btn menu-btn-secondary";
+            detailsBtn.textContent = "View Details";
 
-        detailsBtn.addEventListener("click", function () {
-            viewDishDetails(i);
-        });
+            detailsBtn.addEventListener("click", function () {
+                viewDishDetails(i);
+            });
 
-        let cartBtn = document.createElement("button");
-        cartBtn.type = "button";
-        cartBtn.className = "menu-btn";
-        cartBtn.textContent = "Add to Cart";
+            let cartBtn = document.createElement("button");
+            cartBtn.type = "button";
+            cartBtn.className = "menu-btn";
+            cartBtn.textContent = "Add to Cart";
 
-        let addedSpan = document.createElement("span");
+            let addedSpan = document.createElement("span");
 
-        if (getDishQuantity(dish.name) > 0) {
-            addedSpan.textContent = getDishQuantity(dish.name) + " added";
-        }
+            if (getDishQuantity(dish.name) > 0)
+                addedSpan.textContent = getDishQuantity(dish.name) + " added";
 
-        cartBtn.addEventListener("click", function () {
-            addToCart(i);
-            addedSpan.textContent = getDishQuantity(dish.name) + " added";
-        });
+            cartBtn.addEventListener("click", function () {
+                addToCart(i);
+                addedSpan.textContent = getDishQuantity(dish.name) + " added";
+            });
 
-        actions.appendChild(detailsBtn);
-        actions.appendChild(cartBtn);
-        actions.appendChild(addedSpan);
+            actions.appendChild(detailsBtn);
+            actions.appendChild(cartBtn);
+            actions.appendChild(addedSpan);
 
-        body.appendChild(title);
-        body.appendChild(price);
-        body.appendChild(actions);
+            body.appendChild(title);
+            body.appendChild(price);
+            body.appendChild(actions);
 
-        card.appendChild(image);
-        card.appendChild(body);
+            card.appendChild(image);
+            card.appendChild(body);
 
-        if (dish.category === "mains") {
-            mainsContainer.appendChild(card);
-        } else if (dish.category === "sides") {
-            sidesContainer.appendChild(card);
-        } else if (dish.category === "drinks") {
-            drinksContainer.appendChild(card);
+            if (dish.category === "mains") 
+                mainsContainer.appendChild(card);
+            else if (dish.category === "sides") 
+                sidesContainer.appendChild(card);
+            else if (dish.category === "drinks")
+                drinksContainer.appendChild(card);
         }
     }
 
