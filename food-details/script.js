@@ -67,3 +67,63 @@ customizationOptions.forEach(function(option) {
 
 // Calculate starting total
 calculateTotal();
+// Get the Add to Cart button
+let addToCartButton = document.getElementById("addToCart");
+
+// Add food to cart when button is clicked
+addToCartButton.addEventListener("click", function() {
+
+    // Get food information from HTML
+    let foodName = document.getElementById("foodName").textContent.trim();
+
+    let foodImage = document.getElementById("foodImage").getAttribute("src");
+
+    // Create an empty array for selected extras
+    let selectedExtras = [];
+
+    let extrasPrice = 0;
+
+    // Check which extras the customer selected
+    customizationOptions.forEach(function(option) {
+
+        if (option.checked) {
+
+            selectedExtras.push({
+                name: option.value,
+                price: Number(option.dataset.price)
+            });
+
+            extrasPrice += Number(option.dataset.price);
+        }
+
+    });
+
+    // Calculate prices
+    let unitPrice = basePrice + extrasPrice;
+
+    let total = unitPrice * quantity;
+
+    // Create a food object
+    let cartItem = {
+        name: foodName,
+        image: foodImage,
+        basePrice: basePrice,
+        extras: selectedExtras,
+        quantity: quantity,
+        unitPrice: unitPrice,
+        total: total
+    };
+
+    // Retrieve the existing cart
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Add the selected food
+    cart.push(cartItem);
+
+    // Save the updated cart
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Confirmation message
+    alert("Your food has been added to the cart!");
+
+});

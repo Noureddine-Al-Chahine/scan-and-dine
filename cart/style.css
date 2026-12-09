@@ -277,7 +277,60 @@ footer {
     margin-top: 80px;
     font-size: 14px;
 }
+/* ==========================================
+   CART QUANTITY CONTROLS
+========================================== */
 
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.cart-quantity button {
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #EAF7FA;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cart-quantity button:hover {
+    background: #269FC8;
+    color: white;
+}
+
+.cart-quantity span {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ==========================================
+   REMOVE BUTTON
+========================================== */
+
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: #D9534F;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+}
+
+.remove-btn:hover {
+    color: #B52B27;
+    text-decoration: underline;
+}
 /* ==========================================
    RESPONSIVE DESIGN
 ========================================== */
