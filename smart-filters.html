@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Menu Filters | Scan & Dine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
+                <div class="logo">
+                    <h1>SCAN</h1>
+                    <span>&amp;</span>
+                    <h1>DINE</h1>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="smart-filters.html">Dietary Guide</a>
+                <a href="cart.html">Cart 🛒</a>
+                <a href="tracking.html">Track Order</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="ft-page">
+        <div class="page-heading">
+            <p class="section-kicker">DIETARY GUIDE</p>
+            <h2>Smart Menu Filters</h2>
+            <p class="subtitle">Choose your dietary needs and see allergens before you order.</p>
+        </div>
+
+        <section class="ft-panel">
+            <h3>Dietary needs</h3>
+            <div class="ft-row">
+                <label><input type="checkbox" class="diet" value="vegetarian"> Vegetarian</label>
+                <label><input type="checkbox" class="diet" value="vegan"> Vegan</label>
+                <label><input type="checkbox" class="diet" value="gluten-free"> Gluten-free</label>
+                <label><input type="checkbox" class="diet" value="nut-free"> Nut-free</label>
+                <label><input type="checkbox" class="diet" value="halal"> Halal</label>
+            </div>
+            <div class="ft-row">
+                <label>Spice level
+                    <select id="spice">
+                        <option value="all">Any</option>
+                        <option value="0">Not spicy</option>
+                        <option value="1">Mild</option>
+                        <option value="2">Medium</option>
+                        <option value="3">Hot</option>
+                    </select>
+                </label>
+                <label>Max calories: <strong id="calText">1000</strong>
+                    <input type="range" id="cal" min="100" max="1000" step="50" value="1000">
+                </label>
+            </div>
+        </section>
+
+        <p id="status" class="ft-status" role="status"></p>
+
+        <h3 class="ft-title" id="resultsTitle">Matching dishes</h3>
+        <div id="results" class="ft-grid"></div>
+
+        <h3 class="ft-title">Chef's Recommendations</h3>
+        <div id="chef" class="ft-grid"></div>
+
+        <h3 class="ft-title">What are you in the mood for?</h3>
+        <section class="ft-panel">
+            <button class="ft-btn mood" data-mood="light">Something light</button>
+            <button class="ft-btn mood" data-mood="hearty">Something hearty</button>
+            <button class="ft-btn mood" data-mood="spicy">Something spicy</button>
+            <button class="ft-btn mood" data-mood="plant">Something plant-based</button>
+            <div id="quiz" class="ft-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Scan &amp; Dine | Made with Love, Just for You!</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="smart-filters.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Order Tracking | Scan & Dine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
+                <div class="logo">
+                    <h1>SCAN</h1>
+                    <span>&amp;</span>
+                    <h1>DINE</h1>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="smart-filters.html">Dietary Guide</a>
+                <a href="cart.html">Cart 🛒</a>
+                <a href="tracking.html">Track Order</a>
+                <a href="contact.html">Contact</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <main class="ft-page">
+        <div class="page-heading">
+            <p class="section-kicker">YOUR ORDER</p>
+            <h2>Live Order Tracking</h2>
+            <p class="subtitle">Follow your order from the kitchen to your table.</p>
+        </div>
+
+        <section class="ft-panel">
+            <h3>Customer</h3>
+            <div class="ft-row">
+                <input type="text" id="orderNum" placeholder="Order number">
+                <button class="ft-btn" id="trackBtn" type="button">Track order</button>
+            </div>
+            <div id="customer"></div>
+        </section>
+
+        <section class="ft-panel">
+            <h3>Kitchen / Staff Dashboard</h3>
+            <div id="staff"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Scan &amp; Dine | Made with Love, Just for You!</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="tracking.js"></script>
+</body>
+
+</html>
