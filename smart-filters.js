@@ -1,5 +1,20 @@
 // Needs: jQuery, menu.json (team), dietary.json (mine). Open the site with Live Server.
-$(function () {
+$(function () { 
+   const CART_KEY = "cart";   // must be the same key the Cart page reads
+
+  // Save the table number when the customer arrives from the QR code (menu.html?table=5)
+  const tableParam = new URLSearchParams(window.location.search).get("table");
+  if (tableParam) localStorage.setItem("tableNumber", tableParam);
+
+  // Show how many dishes are in the cart, next to "Cart" in the navbar
+  function updateCartCount() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) {}
+    const n = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+    $("#cartCount").text(n ? "(" + n + ")" : "");
+  }
+  updateCartCount();
+  $(window).on("storage", updateCartCount);
   let dishes = [];
   const spiceNames = ["Not spicy", "Mild", "Medium", "Hot"];
 
@@ -34,7 +49,8 @@ $(function () {
           <div>${diets}</div>
           <div>${allergens}</div>
           <small>${spiceNames[d.spice]} | ${d.calories} kcal</small>
-          <a class="ft-btn" href="details.html?name=${encodeURIComponent(d.name)}">View details</a>
+                    <a class="ft-btn" href="details.html?name=${encodeURIComponent(d.name)}">View details</a>
+          <button class="ft-btn add" type="button" data-name="${d.name}">Add to cart</button>
         </div>
       </article>`;
     });
@@ -74,5 +90,21 @@ $(function () {
     if (mood === "plant") list = dishes.filter(d => d.diet.includes("vegan") || d.diet.includes("vegetarian"));
     const pick = list[Math.floor(Math.random() * list.length)];
     show("#quiz", pick ? [pick] : []);
+  });
+    // Add a dish to the shared cart (same format the Cart page expects)
+  $(document).on("click", ".add", function () {
+    const dish = dishes.find(d => d.name === $(this).data("name"));
+    const price = parseFloat(dish.price);          // "19.00$" becomes 19
+    let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    const found = cart.find(i => i.name === dish.name && (!i.extras || i.extras.length === 0));
+    if (found) {
+      found.quantity++;
+      found.total = found.quantity * price;
+    } else {
+      cart.push({ name: dish.name, image: dish.image, price: price, quantity: 1, extras: [], total: price });
+    }
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    $(this).text("Added ✓");
+    updateCartCount();
   });
 });
