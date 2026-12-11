@@ -1,6 +1,21 @@
 // Orders are saved in localStorage as JSON under the key "orders":
 // [ { "id": 1001, "table": 5, "items": [ {"name": "Pizza", "quantity": 2, "extras": []} ], "total": 25, "status": "Received" } ]
 $(function () {
+    const CART_KEY = "cart";   // must be the same key the Cart page reads
+
+  // Save the table number when the customer arrives from the QR code (menu.html?table=5)
+  const tableParam = new URLSearchParams(window.location.search).get("table");
+  if (tableParam) localStorage.setItem("tableNumber", tableParam);
+
+  // Show how many dishes are in the cart, next to "Cart" in the navbar
+  function updateCartCount() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) {}
+    const n = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+    $("#cartCount").text(n ? "(" + n + ")" : "");
+  }
+  updateCartCount();
+  $(window).on("storage", updateCartCount);
   const stages = ["Received", "Preparing", "Ready", "Served"];
   const waitMinutes = { Received: 15, Preparing: 10, Ready: 2, Served: 0 };
 
@@ -73,8 +88,11 @@ $(function () {
   function refresh() { showCustomer(); showStaff(); }
 
   $("#trackBtn").click(showCustomer);
+    $(window).on("storage", refresh);
   $("#orderNum").on("keyup", showCustomer);
   setInterval(refresh, 2000);   // auto update every 2 seconds
-  $("#orderNum").val(localStorage.getItem("currentOrderId") || "");
+   // Order number comes from the link (tracking.html?order=1001) or from localStorage
+  const fromUrl = new URLSearchParams(window.location.search).get("order");
+  $("#orderNum").val(fromUrl || localStorage.getItem("currentOrderId") || "");
   refresh();
 });
