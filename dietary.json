@@ -1,0 +1,23 @@
+{
+  "Baked Salmon with Garlic Butter": { "diet": ["gluten-free", "nut-free", "halal"], "allergens": ["fish", "dairy"], "spice": 0, "calories": 520, "popular": true },
+  "Chicken Alfredo Pasta": { "diet": ["nut-free", "halal"], "allergens": ["gluten", "dairy"], "spice": 0, "calories": 780, "popular": false },
+  "Beef Lasagna": { "diet": ["nut-free", "halal"], "allergens": ["gluten", "dairy", "eggs"], "spice": 0, "calories": 750, "popular": false },
+  "Chicken Burger with Fries": { "diet": ["nut-free", "halal"], "allergens": ["gluten", "dairy", "eggs"], "spice": 0, "calories": 850, "popular": false },
+  "Chicken Shawarma Plate": { "diet": ["nut-free", "halal"], "allergens": ["gluten"], "spice": 2, "calories": 720, "popular": true },
+  "Creamy Garlic Parmesan Pasta": { "diet": ["vegetarian", "nut-free", "halal"], "allergens": ["gluten", "dairy"], "spice": 0, "calories": 650, "popular": false },
+  "Grilled Lemon Herb Chicken": { "diet": ["gluten-free", "nut-free", "halal"], "allergens": [], "spice": 0, "calories": 380, "popular": true },
+  "Margarita Pizza": { "diet": ["vegetarian", "nut-free", "halal"], "allergens": ["gluten", "dairy"], "spice": 0, "calories": 720, "popular": true },
+  "Vegetable Stir-Fry with Rice": { "diet": ["vegetarian", "vegan", "nut-free", "halal"], "allergens": ["soy", "sesame"], "spice": 1, "calories": 420, "popular": false },
+  "Chicken Caesar Salad": { "diet": ["nut-free", "halal"], "allergens": ["gluten", "dairy", "eggs"], "spice": 0, "calories": 380, "popular": false },
+  "Classic Greek Salad": { "diet": ["vegetarian", "gluten-free", "nut-free", "halal"], "allergens": ["dairy"], "spice": 0, "calories": 260, "popular": false },
+  "Traditional Fattoush": { "diet": ["vegetarian", "vegan", "nut-free", "halal"], "allergens": ["gluten"], "spice": 0, "calories": 220, "popular": false },
+  "Cheesy Garlic Bread": { "diet": ["vegetarian", "nut-free", "halal"], "allergens": ["gluten", "dairy"], "spice": 0, "calories": 450, "popular": false },
+  "Crispy Mozzarella Sticks": { "diet": ["vegetarian", "nut-free", "halal"], "allergens": ["gluten", "dairy", "eggs"], "spice": 0, "calories": 480, "popular": false },
+  "Loaded Cheese Fries": { "diet": ["nut-free", "halal"], "allergens": ["dairy", "eggs"], "spice": 2, "calories": 820, "popular": false },
+  "Classic Tiramisu": { "diet": ["vegetarian", "nut-free", "halal"], "allergens": ["gluten", "dairy", "eggs"], "spice": 0, "calories": 450, "popular": true },
+  "Molten Chocolate Lava Cake": { "diet": ["vegetarian", "halal"], "allergens": ["gluten", "dairy", "eggs"], "spice": 0, "calories": 520, "popular": false },
+  "Fresh Lemon Mint Lemonade": { "diet": ["vegetarian", "vegan", "gluten-free", "nut-free", "halal"], "allergens": [], "spice": 0, "calories": 120, "popular": false },
+  "Strawberry Mojito Mocktail": { "diet": ["vegetarian", "vegan", "gluten-free", "nut-free", "halal"], "allergens": [], "spice": 0, "calories": 140, "popular": false },
+  "Iced Caramel Latte": { "diet": ["vegetarian", "gluten-free", "nut-free", "halal"], "allergens": ["dairy"], "spice": 0, "calories": 220, "popular": false },
+  "Classic Mango Smoothie": { "diet": ["vegetarian", "gluten-free", "nut-free", "halal"], "allergens": ["dairy"], "spice": 0, "calories": 230, "popular": false }
+}

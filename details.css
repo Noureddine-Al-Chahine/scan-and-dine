@@ -1,0 +1,529 @@
+
+
+:root {
+    --primary: #174A68;
+    --primary-dark: #123A52;
+    --gold: #51B8DC;
+    --background: #EAF7FA;
+    --white: #FFFFFF;
+    --text: #243746;
+    --muted: #607582;
+    --border: #C7E5EC;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
+header {
+    background-color: #D5F0F5;
+    border-bottom: 1px solid #C7E5EC;
+    position: relative;
+    top: 0;
+    z-index: 100;
+}
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO AND ICON TOGETHER */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* KNIFE AND FORK ICON */
+
+.logo-icon {
+    width: 80px;
+    height: 75px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* SCAN & DINE LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--primary);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.logo h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.logo h1:last-child {
+    margin-left: 93px;
+}
+
+.logo span {
+    color: var(--gold);
+    font-size: 24px;
+    margin-left: 70px;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* ==========================================
+   FOOD DETAILS LAYOUT
+========================================== */
+
+.food-container {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 40px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 75px;
+    align-items: stretch;
+}
+
+/* ==========================================
+   FOOD IMAGE
+========================================== */
+
+/* ==========================================
+   FOOD IMAGE
+========================================== */
+
+.food-image {
+    position: sticky;
+    top: 30px;
+    align-self: start;
+    height: fit-content;
+}
+
+.food-image img {
+    display: block;
+    width: 100%;
+    height: min(530px, calc(100vh - 60px));
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s ease;
+}
+
+.food-image img:hover {
+    transform: scale(1.02);
+}
+
+/* ==========================================
+   FOOD INFORMATION
+========================================== */
+
+.food-information {
+    padding-top: 10px;
+}
+
+.category {
+    font-size: 20px;
+    font-weight: 800;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 30px;
+    margin-left: 230px;
+}
+.foodName { 
+    font-size:22px;
+    line-height: 1.2;
+    color:rgba(23, 59, 50, 0.2);
+    margin-bottom: 20px;
+
+}
+.food-information h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 36px;
+    font-weight: 800;
+    color: #174A68;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   INGREDIENTS & ALLERGEN BOXES
+========================================== */
+
+
+.details-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid #C7E5EC;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(23, 74, 104, 0.07);
+    background: var(--white);
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.details-box:hover {
+    transform: translateY(-3px);
+}
+
+/* BABY BLUE ICONS */
+
+.details-icon {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    padding-right: 15px;
+    border-right: 1px solid #CCCCCC;
+
+    flex-shrink: 0;
+}
+
+/* TEXT BESIDE THE ICON */
+
+.details-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.details-text h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+
+    margin-bottom: 5px;
+}
+
+.details-text p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+}
+.details-icon {
+    width: 90px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .details-box {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .details-icon {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+    .details-text h3 {
+        font-size: 17px;
+    }
+
+    .details-text p {
+        font-size: 13px;
+    }
+}
+
+.details-box h3 {
+    font-size: 17px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.details-box p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   CUSTOMIZATION SECTION
+========================================== */
+
+.customization {
+    margin-top: 35px;
+}
+
+.customization h3 {
+    font-size: 21px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.customization label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 15px 18px;
+    margin-bottom: 12px;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+.customization label:hover {
+    border-color: var(--gold);
+    background-color: #FFFDF8;
+}
+
+.customization input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+.extra-price {
+    color: #269FC8;
+    font-weight: 700;
+    font-size: 15px;
+    margin-left: auto;
+}
+/* ==========================================
+   QUANTITY SELECTOR
+========================================== */
+
+.quantity-section {
+    margin-top: 35px;
+}
+
+.quantity-section h3 {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.quantity-controls button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.quantity-controls button:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+#quantity {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   ORDER SECTION
+========================================== */
+
+.order-section {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.order-section h2 {
+    font-size: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+#totalPrice {
+    color: #174A68;
+    font-size: 33px;
+    font-weight: 800;
+}
+#addToCart {
+    width: 100%;
+    padding: 18px;
+    background: #269FC8;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(38, 159, 200, 0.20);
+    transition: all 0.3s ease;
+}
+
+#addToCart:hover {
+    background: #187FA5;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(38, 159, 200, 0.30);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: 80px;
+    font-size: 14px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .food-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 35px;
+    }
+
+    .food-image {
+        position: static;
+    }
+
+    .food-image img {
+        height: 400px;
+    }
+
+    .food-information h2 {
+        font-size: 34px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .food-container {
+        padding: 0 20px;
+    }
+
+    .food-image img {
+        height: 280px;
+        border-radius: 15px;
+    }
+
+    .food-information h2 {
+        font-size: 29px;
+    }
+
+    .price {
+        font-size: 26px;
+    }
+
+    .details-box {
+        padding: 18px;
+    }
+
+    .customization label {
+        padding: 14px;
+        font-size: 14px;
+    }
+}

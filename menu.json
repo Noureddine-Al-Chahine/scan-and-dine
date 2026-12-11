@@ -1,0 +1,149 @@
+[
+    {
+        "name": "Baked Salmon with Garlic Butter",
+        "category": "mains",
+        "price": "19.00$",
+        "ingredients": "A succulent, oven-baked salmon fillet drizzled with savory garlic herb butter and zesty lemon juice, finished with a touch of honey and fresh chopped parsley.",
+        "image": "menu-images/baked-salmon-with-garlic-butter.webp"
+    },
+    {
+        "name": "Chicken Alfredo Pasta",
+        "category": "mains",
+        "price": "12.50$",
+        "ingredients": "Tender, golden-seared chicken breast served over al dente fettuccine pasta tossed in a rich, creamy butter, garlic, and parmesan Alfredo sauce, finished with freshly cracked black pepper and chopped parsley.",
+        "image": "menu-images/chicken-alfredo-pasta.webp"
+    },
+    {
+        "name": "Beef Lasagna",
+        "category": "mains",
+        "price": "12.00$",
+        "ingredients": "Layers of tender pasta sheets stacked with a rich, slow-simmered minced beef and garlic tomato marinara sauce, creamy ricotta, and melted mozzarella, baked until golden and bubbly and finished with fresh basil and grated parmesan.",
+        "image": "menu-images/beef-lasagna.jpg"
+    },
+    {
+        "name": "Chicken Burger with Fries",
+        "category": "mains",
+        "price": "9.00$",
+        "ingredients": "A crispy, golden-fried chicken breast topped with melted cheddar cheese, crisp lettuce, ripe tomatoes, pickles, and a creamy garlic mayo sauce on a toasted brioche bun, served with crispy golden fries.",
+        "image": "menu-images/chicken-burger-with-fries.avif"
+    },
+    {
+        "name": "Chicken Shawarma Plate",
+        "category": "mains",
+        "price": "10.00$",
+        "ingredients": "Tender, thinly sliced marinated chicken shawarma roasted to perfection, served alongside creamy garlic toum, tangy pickles, fresh parsley, and crispy golden fries with warm pita bread.",
+        "image": "menu-images/chicken-shawarma-plate.webp"
+    },
+    {
+        "name": "Creamy Garlic Parmesan Pasta",
+        "category": "mains",
+        "price": "9.50$",
+        "ingredients": "Tender pasta tossed in a rich, velvety butter, roasted garlic, and grated parmesan cream sauce, seasoned with black pepper and garnished with fresh parsley.",
+        "image": "menu-images/creamy-garlic-parmesan-pasta.webp"
+    },
+    {
+        "name": "Grilled Lemon Herb Chicken",
+        "category": "mains",
+        "price": "11.50$",
+        "ingredients": "Juicy, char-grilled chicken breast marinated in zesty lemon juice, olive oil, minced garlic, and aromatic herbs like oregano and thyme, served with a fresh lemon wedge and chopped parsley.",
+        "image": "menu-images/grilled-lemon-herb-chicken.jpg"
+    },
+    {
+        "name": "Margarita Pizza",
+        "category": "mains",
+        "price": "9.50$",
+        "ingredients": "A crispy, golden hand-tossed crust topped with a rich, tangy crushed tomato sauce, melted fresh mozzarella cheese, a drizzle of extra-virgin olive oil, and fragrant fresh basil leaves.",
+        "image": "menu-images/margarita-pizza.webp"
+    },
+    {
+        "name": "Vegetable Stir-Fry with Rice",
+        "category": "mains",
+        "price": "9.00$",
+        "ingredients": "Crisp, colorful mixed vegetables such as bell peppers, broccoli, carrots, and snap peas tossed in a savory garlic, ginger, and soy glaze, served over fluffy steamed white rice and garnished with sesame seeds and green onions.",
+        "image": "menu-images/vegetable-stir-fry-with-rice.webp"
+    },
+    {
+        "name": "Chicken Caesar Salad",
+        "category": "sides",
+        "price": "7.50$",
+        "ingredients": "Crisp romaine lettuce tossed in a creamy garlic parmesan Caesar dressing, topped with tender grilled chicken breast slices, crunchy herb croutons, and shaved parmesan cheese.",
+        "image": "menu-images/chicken-caesar-salad.webp"
+    },
+    {
+        "name": "Classic Greek Salad",
+        "category": "sides",
+        "price": "6.50$",
+        "ingredients": "Freshly chopped tomatoes, crisp cucumbers, red onions, Kalamata olives, and creamy feta cheese tossed in an extra-virgin olive oil, lemon juice, and dried oregano dressing.",
+        "image": "menu-images/classic-greek-salad.webp"
+    },
+    {
+        "name": "Traditional Fattoush",
+        "category": "sides",
+        "price": "5.50$",
+        "ingredients": "A refreshing mix of crisp lettuce, ripe tomatoes, cucumbers, radishes, fresh mint, and parsley tossed in a tangy sumac and pomegranate molasses dressing, topped with crunchy toasted pita chips.",
+        "image": "menu-images/traditional-fattoush.webp"
+    },
+    {
+        "name": "Cheesy Garlic Bread",
+        "category": "sides",
+        "price": "4.50$",
+        "ingredients": "Warm, crusty baguette slices brushed with rich roasted garlic and parsley butter, topped with melted mozzarella and parmesan cheese, baked until golden and bubbly.",
+        "image": "menu-images/cheesy-garlic-bread.jpg"
+    },
+    {
+        "name": "Crispy Mozzarella Sticks",
+        "category": "sides",
+        "price": "5.50$",
+        "ingredients": "Golden-fried, herb-breaded mozzarella cheese sticks with a warm, gooey melted center, served alongside a tangy marinara dipping sauce.",
+        "image": "menu-images/crispy-mozzarella-sticks.jpg"
+    },
+    {
+        "name": "Loaded Cheese Fries",
+        "category": "sides",
+        "price": "6.00$",
+        "ingredients": "Crispy golden French fries smothered in rich melted cheddar cheese sauce, topped with smoky beef bacon bits, jalapeños, and a drizzle of creamy ranch.",
+        "image": "menu-images/loaded-cheese-fries.webp"
+    },
+    {
+        "name": "Classic Tiramisu",
+        "category": "drinks",
+        "price": "6.50$",
+        "ingredients": "Delicate espresso-soaked ladyfinger biscuits layered with rich, whipped mascarpone cream and dusted generously with bittersweet cocoa powder.",
+        "image": "menu-images/classic-tiramisu.webp"
+    },
+    {
+        "name": "Molten Chocolate Lava Cake",
+        "category": "drinks",
+        "price": "7.00$",
+        "ingredients": "Warm, decadent dark chocolate cake with a rich, gooey melted chocolate center, served with a scoop of cold vanilla bean ice cream and fresh berries.",
+        "image": "menu-images/molten-chocolate-lava-cake.webp"
+    },
+    {
+        "name": "Fresh Lemon Mint Lemonade",
+        "category": "drinks",
+        "price": "4.00$",
+        "ingredients": "Freshly squeezed lemon juice blended with crisp garden mint leaves, chilled water, a touch of sugar, and crushed ice for a cool, refreshing finish.",
+        "image": "menu-images/fresh-lemon-mint-lemonade.jpg"
+    },
+    {
+        "name": "Strawberry Mojito Mocktail",
+        "category": "drinks",
+        "price": "4.50$",
+        "ingredients": "Sweet muddled strawberries, fresh mint leaves, zesty lime juice, sparkling soda water, and ice for a bright, fizzy refreshment.",
+        "image": "menu-images/strawberry-mojito-mocktail.jpg"
+    },
+    {
+        "name": "Iced Caramel Latte",
+        "category": "drinks",
+        "price": "4.50$",
+        "ingredients": "Rich double espresso poured over cold milk and ice, swirled with sweet caramel syrup and finished with a light caramel drizzle.",
+        "image": "menu-images/iced-caramel-latte.jpg"
+    },
+    {
+        "name": "Classic Mango Smoothie",
+        "category": "drinks",
+        "price": "4.50$",
+        "ingredients": "Ripe, sweet mango chunks blended smooth with cold milk, a splash of orange juice, and ice for a creamy, tropical drink.",
+        "image": "menu-images/classic-mango-smoothie.webp"
+    }
+]
