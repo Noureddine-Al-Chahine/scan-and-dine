@@ -27,6 +27,9 @@ if (selectedDish) {
 
     // Update the food name
     document.getElementById("foodName").textContent = selectedDish.name;
+    // Update the description using the selected dish information
+    document.getElementById("foodDescription").textContent =
+    selectedDish.ingredients;
 
     // Convert the price from text to a number
     basePrice = Number(selectedDish.price.replace("$", ""));
