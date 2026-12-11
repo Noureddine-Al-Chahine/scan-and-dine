@@ -64,5 +64,5 @@ document.getElementById("confirmOrder").addEventListener("click", function () {
     localStorage.setItem("orders", JSON.stringify(orders));
     localStorage.setItem("currentOrderId", id);
     localStorage.removeItem("cart");
-    window.location.href = "summary.html";
+    window.location.href = "tracking.html";
 });
