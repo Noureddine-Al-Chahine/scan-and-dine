@@ -66,9 +66,12 @@ function renderDishes() {
             detailsBtn.textContent = "View Details";
 
             detailsBtn.addEventListener("click", function () {
-                viewDishDetails(i);
-            });
+             // Save the selected dish
+              localStorage.setItem("selectedDish", JSON.stringify(dish));
 
+              // Open Food Details page
+              window.location.href = "food-details/index.html";
+               });
             let cartBtn = document.createElement("button");
             cartBtn.type = "button";
             cartBtn.className = "menu-btn";
