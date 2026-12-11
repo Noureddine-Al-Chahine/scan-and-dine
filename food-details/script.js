@@ -15,7 +15,40 @@ let decreaseButton = document.getElementById("decrease");
 let customizationOptions = document.querySelectorAll(
     '.customization input[type="checkbox"]'
 );
+// ==========================================
+// GET THE SELECTED DISH FROM THE MENU
+// ==========================================
 
+// Retrieve the dish selected on the Menu page
+let selectedDish = JSON.parse(localStorage.getItem("selectedDish"));
+
+// If a dish was selected, display its information
+if (selectedDish) {
+
+    // Update the food name
+    document.getElementById("foodName").textContent = selectedDish.name;
+
+    // Convert the price from text to a number
+    basePrice = Number(selectedDish.price.replace("$", ""));
+
+    // Update the displayed price
+    document.getElementById("foodPrice").textContent =
+        "$" + basePrice.toFixed(2);
+
+    // Update the ingredients
+    document.getElementById("foodIngredients").textContent =
+        selectedDish.ingredients;
+
+    // Update the food picture
+    document.getElementById("foodImage").src =
+        "../" + selectedDish.image;
+
+    // Hide burger-specific allergens
+    document.getElementById("allergenSection").style.display = "none";
+
+    // Hide burger-specific customization options
+    document.getElementById("customizationSection").style.display = "none";
+}
 // Function to calculate the total price
 function calculateTotal() {
 
