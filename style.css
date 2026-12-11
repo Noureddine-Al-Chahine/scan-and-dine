@@ -66,6 +66,7 @@ header {
 .nav-links { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; justify-content: flex-end; }
 .nav-links a { text-decoration: none; color: var(--text); font-size: 20px; font-weight: 600; transition: color 0.3s; }
 .nav-links a:hover { color: #269FC8; }
+.nav-links a.active { color: #269FC8; border-bottom: 2px solid #269FC8; }
 
 /* ---------- 3. FOOTER ---------- */
 footer {
@@ -299,4 +300,3 @@ button[type="submit"]:hover { background: var(--primary-dark); }
     .site-footer { padding: 24px 16px 16px; }
     .footer-content { flex-direction: column; gap: 16px; }
 }
-.nav-links a.active { color: #269FC8; border-bottom: 2px solid #269FC8; }
