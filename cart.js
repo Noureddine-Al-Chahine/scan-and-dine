@@ -31,14 +31,24 @@ function displayCart() {
         let foodDiv = document.createElement("div");
 
         foodDiv.className = "cart-item";
+    let imagePath = item.image || "";
 
-        // Correct the image path
-        let imagePath = "../food-details/" + item.image;
+    if (imagePath.startsWith("menu-images/")) {
+    // Images saved directly from the Smart Menu
+    imagePath = "../" + imagePath;
 
-        // Get selected customization names
-        let extras = item.extras.map(function(extra) {
-            return extra.name;
-        }).join(", ");
+    }  else if (imagePath.startsWith("../")) {
+       // Images saved from Food Details with a relative path
+       imagePath = imagePath;
+
+    } else {
+        // Images stored inside food-details/images/
+        imagePath = "../food-details/" + imagePath;
+    }  
+    // Get selected customization names
+    let extras = (item.extras || []).map(function(extra) {
+       return extra.name;
+      }).join(", ");
 
         // Display food information
         foodDiv.innerHTML = `
@@ -60,7 +70,7 @@ function displayCart() {
                     <button type="button" class="increase-btn">+</button>
                 </div>
 
-                <h4>$${item.total.toFixed(2)}</h4>
+                <h4>$${(Number(item.unitPrice ?? item.price ?? item.basePrice ?? 0) * item.quantity).toFixed(2)}</h4>
 
                 <button type="button" class="remove-btn">
                     Remove Item
@@ -81,7 +91,8 @@ function displayCart() {
 
             item.quantity++;
 
-            item.total = item.unitPrice * item.quantity;
+           item.unitPrice = Number(item.unitPrice ?? item.price ?? item.basePrice ?? 0);
+           item.total = item.unitPrice * item.quantity;
 
             saveCart();
         });
@@ -122,26 +133,6 @@ function displayCart() {
 
 }
 
-<<<<<<< HEAD:cart.js
-// Display the cart when the page loads
-displayCart();
-document.getElementById("confirmOrder").addEventListener("click", function () {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const table = document.getElementById("tableNumber").value;
-    if (cart.length === 0 || table === "") {
-        alert("Add items and enter your table number.");
-        return;
-    }
-    const orders = JSON.parse(localStorage.getItem("orders")) || [];
-    const id = 1001 + orders.length;
-    const total = cart.reduce((sum, item) => sum + item.total, 0);
-    orders.push({ id: id, table: Number(table), items: cart, total: total, status: "Received" });
-    localStorage.setItem("orders", JSON.stringify(orders));
-    localStorage.setItem("currentOrderId", id);
-    localStorage.removeItem("cart");
-    window.location.href = "tracking.html";
-});
-=======
 
 // ==========================================
 // CALCULATE CART TOTAL
@@ -153,7 +144,7 @@ function updateCartTotal() {
 
     // Add all item totals
     cart.forEach(function(item) {
-        subtotal += item.unitPrice * item.quantity;
+        subtotal += Number(item.unitPrice ?? item.price ?? item.basePrice ?? 0) * item.quantity;
     });
 
     // Update subtotal
@@ -185,7 +176,7 @@ function saveCart() {
 
 // ==========================================
 // CONFIRM ORDER
-// ==========================================
+
 
 // Get Confirm Order button
 let confirmOrderButton = document.getElementById("confirmOrder");
@@ -218,8 +209,14 @@ confirmOrderButton.addEventListener("click", function() {
     let orderTotal = 0;
 
     cart.forEach(function(item) {
-        orderTotal += item.unitPrice * item.quantity;
-    });
+
+      let price = Number(
+        item.unitPrice ?? item.price ?? item.basePrice ?? 0
+    );
+
+    orderTotal += price * item.quantity;
+
+});
 
     // Generate order number
     let orderNumber = "SD-" + Date.now();
@@ -272,4 +269,3 @@ confirmOrderButton.addEventListener("click", function() {
 displayCart();
 
 updateCartTotal();
->>>>>>> origin/hala-food-cart:cart/script.js

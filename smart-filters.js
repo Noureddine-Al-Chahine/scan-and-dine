@@ -49,7 +49,7 @@ $(function () {
           <div>${diets}</div>
           <div>${allergens}</div>
           <small>${spiceNames[d.spice]} | ${d.calories} kcal</small>
-                    <a class="ft-btn" href="details.html?name=${encodeURIComponent(d.name)}">View details</a>
+                    <a class="ft-btn view-details" href="details.html" data-name="${d.name}">View details</a>
           <button class="ft-btn add" type="button" data-name="${d.name}">Add to cart</button>
         </div>
       </article>`;
@@ -98,13 +98,49 @@ $(function () {
     let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
     const found = cart.find(i => i.name === dish.name && (!i.extras || i.extras.length === 0));
     if (found) {
-      found.quantity++;
-      found.total = found.quantity * price;
-    } else {
-      cart.push({ name: dish.name, image: dish.image, price: price, quantity: 1, extras: [], total: price });
+    found.unitPrice = price;
+    found.quantity++;
+    found.total = found.quantity * found.unitPrice;
+} else {
+     cart.push({
+    name: dish.name,
+    image: dish.image,
+    basePrice: price,
+    unitPrice: price,
+    quantity: 1,
+    extras: [],
+    total: price
+});
     }
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     $(this).text("Added ✓");
     updateCartCount();
   });
+// ==========================================
+// OPEN THE SELECTED DISH DETAILS
+// ==========================================
+
+$(document).on("click", ".view-details", function(event) {
+
+    // Prevent the link from opening immediately
+    event.preventDefault();
+
+    // Get the selected dish name
+    let dishName = $(this).attr("data-name");
+
+    // Find the matching dish
+    let selectedDish = dishes.find(function(dish) {
+        return dish.name === dishName;
+    });
+
+    if (selectedDish) {
+
+        // Save the selected dish
+        localStorage.setItem("selectedDish", JSON.stringify(selectedDish));
+
+        // Open Food Details
+        window.location.href = "details.html";
+    }
+
+});
 });

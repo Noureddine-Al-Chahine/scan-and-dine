@@ -1,68 +1,261 @@
-// Original price of the burger
-let basePrice = 12.99;
 
-// Starting quantity
+// ==========================================
+// FOOD DETAILS - SCAN & DINE
+// ==========================================
+
+let basePrice = 12.99;
 let quantity = 1;
 
-// Get the HTML elements
 let quantityDisplay = document.getElementById("quantity");
 let totalPriceDisplay = document.getElementById("totalPrice");
 
 let increaseButton = document.getElementById("increase");
 let decreaseButton = document.getElementById("decrease");
 
-// Get all customization checkboxes
-let customizationOptions = document.querySelectorAll(
-    '.customization input[type="checkbox"]'
-);
-// ==========================================
-// GET THE SELECTED DISH FROM THE MENU
-// ==========================================
+let customizationSection = document.getElementById("customizationSection");
 
-// Retrieve the dish selected on the Menu page
+// Get the selected dish from the menu
 let selectedDish = JSON.parse(localStorage.getItem("selectedDish"));
 
-// If a dish was selected, display its information
+// ==========================================
+// CUSTOMIZATION OPTIONS FOR EACH DISH
+// ==========================================
+
+const customizationOptions = {
+
+    "Chicken Burger with Fries": [
+        { name: "Extra Cheese", price: 1.50 },
+        { name: "Extra Chicken Patty", price: 3.00 },
+        { name: "Extra Sauce", price: 0.75 },
+        { name: "No Onions", price: 0 }
+    ],
+
+    "Margarita Pizza": [
+        { name: "Extra Cheese", price: 1.50 },
+        { name: "Extra Olives", price: 0.75 },
+        { name: "Extra Mushrooms", price: 1.00 }
+    ],
+
+    "Chicken Alfredo Pasta": [
+        { name: "Extra Chicken", price: 2.50 },
+        { name: "Extra Parmesan", price: 1.00 },
+        { name: "Extra Sauce", price: 0.75 }
+    ],
+
+    "Beef Lasagna": [
+        { name: "Extra Cheese", price: 1.50 },
+        { name: "Extra Beef", price: 2.50 },
+        { name: "Extra Sauce", price: 0.75 }
+    ],
+
+    "Creamy Garlic Parmesan Pasta": [
+        { name: "Extra Parmesan", price: 1.00 },
+        { name: "Extra Sauce", price: 0.75 },
+        { name: "Add Chicken", price: 2.50 }
+    ],
+
+    "Baked Salmon with Garlic Butter": [
+        { name: "Extra Garlic Butter", price: 0.75 },
+        { name: "Extra Vegetables", price: 1.00 },
+        { name: "Extra Lemon", price: 0 }
+    ],
+
+    "Grilled Lemon Herb Chicken": [
+        { name: "Extra Chicken", price: 3.00 },
+        { name: "Extra Vegetables", price: 1.00 },
+        { name: "Extra Lemon", price: 0 }
+    ],
+
+    "Chicken Shawarma Plate": [
+        { name: "Extra Garlic Sauce", price: 0.75 },
+        { name: "Extra Fries", price: 1.50 },
+        { name: "Extra Pickles", price: 0 }
+    ],
+
+    "Vegetable Stir-Fry with Rice": [
+        { name: "Extra Rice", price: 1.50 },
+        { name: "Extra Vegetables", price: 1.00 },
+        { name: "Extra Sauce", price: 0.75 }
+    ],
+
+    "Chicken Caesar Salad": [
+        { name: "Extra Chicken", price: 2.50 },
+        { name: "Extra Parmesan", price: 1.00 },
+        { name: "Extra Dressing", price: 0.50 },
+        { name: "No Croutons", price: 0 }
+    ],
+
+    "Classic Greek Salad": [
+        { name: "Extra Feta", price: 1.00 },
+        { name: "Extra Olives", price: 0.75 },
+        { name: "Extra Dressing", price: 0.50 },
+        { name: "No Onions", price: 0 }
+    ],
+
+    "Traditional Fattoush": [
+        { name: "Extra Pita Chips", price: 0.50 },
+        { name: "Extra Dressing", price: 0.50 },
+        { name: "No Onions", price: 0 }
+    ],
+
+    "Cheesy Garlic Bread": [
+        { name: "Extra Cheese", price: 1.00 },
+        { name: "Extra Garlic Butter", price: 0.75 }
+    ],
+
+    "Crispy Mozzarella Sticks": [
+        { name: "Extra Marinara Sauce", price: 0.50 },
+        { name: "Extra Cheese Dip", price: 0.75 }
+    ],
+
+    "Loaded Cheese Fries": [
+        { name: "Extra Cheese", price: 1.00 },
+        { name: "Extra Jalapenos", price: 0.50 },
+        { name: "Extra Ranch", price: 0.50 }
+    ],
+
+    "Classic Tiramisu": [
+        { name: "Extra Cocoa", price: 0 },
+        { name: "Extra Mascarpone Cream", price: 1.00 }
+    ],
+
+    "Molten Chocolate Lava Cake": [
+        { name: "Extra Ice Cream", price: 1.50 },
+        { name: "Extra Chocolate Sauce", price: 0.75 }
+    ],
+
+    "Fresh Lemon Mint Lemonade": [
+        { name: "Less Ice", price: 0 },
+        { name: "No Sugar", price: 0 },
+        { name: "Extra Mint", price: 0.50 }
+    ],
+
+    "Strawberry Mojito Mocktail": [
+        { name: "Less Ice", price: 0 },
+        { name: "Extra Strawberries", price: 1.00 },
+        { name: "Extra Mint", price: 0.50 }
+    ],
+
+    "Iced Caramel Latte": [
+        { name: "Less Ice", price: 0 },
+        { name: "Extra Caramel", price: 0.50 },
+        { name: "Extra Espresso Shot", price: 1.00 }
+    ],
+
+    "Classic Mango Smoothie": [
+        { name: "Extra Mango", price: 1.00 },
+        { name: "No Added Sugar", price: 0 },
+        { name: "Extra Milk", price: 0.50 }
+    ]
+};
+
+// ==========================================
+// DISPLAY SELECTED DISH
+// ==========================================
+
 if (selectedDish) {
 
-    // Update the food name
-    document.getElementById("foodName").textContent = selectedDish.name;
-    // Update the description using the selected dish information
-    document.getElementById("foodDescription").textContent =
-    selectedDish.ingredients;
+    document.getElementById("foodName").textContent =
+        selectedDish.name;
 
-    // Convert the price from text to a number
-    basePrice = Number(selectedDish.price.replace("$", ""));
+    basePrice = parseFloat(selectedDish.price);
 
-    // Update the displayed price
     document.getElementById("foodPrice").textContent =
         "$" + basePrice.toFixed(2);
 
-    // Update the ingredients
+    document.getElementById("foodDescription").textContent =
+        selectedDish.ingredients;
+
     document.getElementById("foodIngredients").textContent =
         selectedDish.ingredients;
 
-    // Update the food picture
     document.getElementById("foodImage").src =
-        "../" + selectedDish.image;
+        selectedDish.image;
 
-    // Hide burger-specific allergens
-    document.getElementById("allergenSection").style.display = "none";
+    // Display available allergen information
+    let allergensDisplay = document.getElementById("foodAllergens");
 
-    // Hide burger-specific customization options
-    document.getElementById("customizationSection").style.display = "none";
+    if (Array.isArray(selectedDish.allergens)) {
+        allergensDisplay.textContent =
+            selectedDish.allergens.length
+                ? "Contains: " + selectedDish.allergens.join(", ")
+                : "No major allergens listed.";
+    } else {
+        allergensDisplay.textContent =
+            "Allergen information is not available.";
+    }
 }
-// Function to calculate the total price
+
+// ==========================================
+// DISPLAY CUSTOMIZATION CHECKBOXES
+// ==========================================
+
+let dishName = selectedDish
+    ? selectedDish.name
+    : "The Ultimate Cheesy Smash Burger";
+
+let options = customizationOptions[dishName] || [];
+
+// Keep burger options for the original standalone burger
+if (!selectedDish) {
+    options = [
+        { name: "Extra Cheese", price: 1.50 },
+        { name: "Extra Patty", price: 3.00 },
+        { name: "Extra Sauce", price: 0.75 },
+        { name: "No Onions", price: 0 }
+    ];
+}
+
+customizationSection.innerHTML = "<h3>Customize Your Meal</h3>";
+
+options.forEach(function(option) {
+
+    let label = document.createElement("label");
+
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = option.name;
+    checkbox.dataset.price = option.price;
+
+    label.appendChild(checkbox);
+
+    label.appendChild(
+        document.createTextNode(" " + option.name + " ")
+    );
+
+    if (option.price > 0) {
+        let priceSpan = document.createElement("span");
+        priceSpan.className = "extra-price";
+        priceSpan.textContent = "+$" + option.price.toFixed(2);
+        label.appendChild(priceSpan);
+    }
+
+    customizationSection.appendChild(label);
+});
+
+if (options.length === 0) {
+    customizationSection.style.display = "none";
+} else {
+    customizationSection.style.display = "";
+}
+
+// Get newly generated checkboxes
+let checkboxes = customizationSection.querySelectorAll(
+    'input[type="checkbox"]'
+);
+
+// ==========================================
+// CALCULATE TOTAL PRICE
+// ==========================================
+
 function calculateTotal() {
 
     let extrasPrice = 0;
 
-    customizationOptions.forEach(function(option) {
-
+    checkboxes.forEach(function(option) {
         if (option.checked) {
             extrasPrice += Number(option.dataset.price);
         }
-
     });
 
     let total = (basePrice + extrasPrice) * quantity;
@@ -70,60 +263,39 @@ function calculateTotal() {
     totalPriceDisplay.textContent = "$" + total.toFixed(2);
 }
 
-// Increase quantity
+// ==========================================
+// QUANTITY BUTTONS
+// ==========================================
+
 increaseButton.addEventListener("click", function() {
-
     quantity++;
-
     quantityDisplay.textContent = quantity;
-
     calculateTotal();
 });
 
-// Decrease quantity
 decreaseButton.addEventListener("click", function() {
-
     if (quantity > 1) {
         quantity--;
-
         quantityDisplay.textContent = quantity;
-
         calculateTotal();
     }
 });
 
-// Update price when customization changes
-customizationOptions.forEach(function(option) {
-
-    option.addEventListener("change", function() {
-        calculateTotal();
-    });
-
+checkboxes.forEach(function(option) {
+    option.addEventListener("change", calculateTotal);
 });
 
-// Calculate starting total
-calculateTotal();
-// Get the Add to Cart button
-let addToCartButton = document.getElementById("addToCart");
+// ==========================================
+// ADD TO CART
+// ==========================================
 
-// Add food to cart when button is clicked
-addToCartButton.addEventListener("click", function() {
+document.getElementById("addToCart").addEventListener("click", function() {
 
-    // Get food information from HTML
-    let foodName = document.getElementById("foodName").textContent.trim();
-
-    let foodImage = document.getElementById("foodImage").getAttribute("src");
-
-    // Create an empty array for selected extras
     let selectedExtras = [];
-
     let extrasPrice = 0;
 
-    // Check which extras the customer selected
-    customizationOptions.forEach(function(option) {
-
+    checkboxes.forEach(function(option) {
         if (option.checked) {
-
             selectedExtras.push({
                 name: option.value,
                 price: Number(option.dataset.price)
@@ -131,35 +303,27 @@ addToCartButton.addEventListener("click", function() {
 
             extrasPrice += Number(option.dataset.price);
         }
-
     });
 
-    // Calculate prices
     let unitPrice = basePrice + extrasPrice;
 
-    let total = unitPrice * quantity;
-
-    // Create a food object
     let cartItem = {
-        name: foodName,
-        image: foodImage,
+        name: document.getElementById("foodName").textContent.trim(),
+        image: document.getElementById("foodImage").getAttribute("src"),
         basePrice: basePrice,
-        extras: selectedExtras,
-        quantity: quantity,
         unitPrice: unitPrice,
-        total: total
+        quantity: quantity,
+        extras: selectedExtras,
+        total: unitPrice * quantity
     };
 
-    // Retrieve the existing cart
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    // Add the selected food
     cart.push(cartItem);
 
-    // Save the updated cart
     localStorage.setItem("cart", JSON.stringify(cart));
 
-    // Confirmation message
     alert("Your food has been added to the cart!");
-
 });
+
+calculateTotal();
