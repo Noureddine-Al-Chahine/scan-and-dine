@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Define the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Set the page title shown in the browser tab -->
+    <title>Scan and Dine - Smart Menu</title>
+
+    <!-- Connect the external CSS file to style the page -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Connect the JavaScript file and wait until HTML loads -->
+    <script src="script.js" defer></script>
+
+</head>
+
+
+<!-- The body contains all visible content of the page -->
+<body class="smart-menu-page">
+
+
+    <!-- ===================================== -->
+    <!--          NAVIGATION BAR               -->
+    <!-- ===================================== -->
+
+    <!-- Header contains the restaurant logo and navigation links -->
+    <header class="navbar">
+
+        <!-- Container for the restaurant brand -->
+        <div class="brand">
+
+            <!-- Container for the logo -->
+            <div class="logo">
+
+                <!-- Display the Scan and Dine logo -->
+                <img class="logo-icon"
+                    src="image.jpg/Scan and Dine image.jpeg"
+                    alt="Scan and Dine Logo">
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation links to the other website pages -->
+        <nav class="nav-links">
+
+            <!-- Link to the Home Page -->
+            <a href="index.html">Home</a>
+
+            <!-- Link to the Menu Page -->
+            <a href="menu.html">Menu</a>
+
+            <!-- Link to the Shopping Cart Page -->
+            <a href="cart.html">Cart 🛒</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ===================================== -->
+    <!--             MAIN CONTENT              -->
+    <!-- ===================================== -->
+
+    <!-- Main contains the primary content of the Smart Menu page -->
+    <main>
+
+
+        <!-- ===================================== -->
+        <!--          PAGE INTRODUCTION            -->
+        <!-- ===================================== -->
+
+        <!-- Introduce the Smart Menu page to visitors -->
+        <section class="dietary-intro">
+
+            <!-- Small text describing the page -->
+            <p>SMART MENU</p>
+
+            <!-- Main heading of the page -->
+            <h1>Find Your Perfect Meal!</h1>
+
+            <!-- Explain the purpose of the smart filters -->
+            <p>
+                Use our smart filters to discover dishes
+                that match your dietary needs and taste.
+            </p>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!--                 FILTERS                -->
+        <!-- ===================================== -->
+
+        <!-- Container that holds all three filter boxes -->
+        <div class="filters-container">
+
+
+            <!-- --------------------------------- -->
+            <!--       DIETARY PREFERENCES         -->
+            <!-- --------------------------------- -->
+
+            <!-- Allow customers to choose their dietary preferences -->
+            <section class="filter-box">
+
+                <!-- Heading for dietary preferences -->
+                <h2>🌿 Choose Your Dietary Preference</h2>
+
+                <!-- Checkbox for vegetarian food -->
+                <label>
+                    <input type="checkbox"
+                        name="dietaryPreference"
+                        value="vegetarian" id="vegetarianId">
+                    Vegetarian
+                </label>
+
+                <!-- Checkbox for vegan food -->
+                <label>
+                    <input type="checkbox"
+                        name="dietaryPreference"
+                        value="vegan" id="veganId">
+                    Vegan
+                </label>
+
+                <!-- Checkbox for gluten-free food -->
+                <label>
+                    <input type="checkbox"
+                        name="dietaryPreference"
+                        value="gluten-free" id="glutenFreeId">
+                    Gluten-free
+                </label>
+
+                <!-- Checkbox for nut-free food -->
+                <label>
+                    <input type="checkbox"
+                        name="dietaryPreference"
+                        value="nut-free" id="nutFreeId">
+                    Nut-free
+                </label>
+
+            </section>
+
+
+            <!-- --------------------------------- -->
+            <!--             SPICE LEVEL           -->
+            <!-- --------------------------------- -->
+
+            <!-- Allow customers to choose their preferred spice level -->
+            <section class="filter-box">
+
+                <!-- Heading for spice preferences -->
+                <h2>🔥 How Spicy Do You Like It?</h2>
+
+                <!-- Radio button for mild food -->
+                <label>
+                    <input type="radio"
+                        name="spiceLevel"
+                        value="mild" id="mildId">
+                    Mild
+                </label>
+
+                <!-- Radio button for medium-spicy food -->
+                <label>
+                    <input type="radio"
+                        name="spiceLevel"
+                        value="medium" id="mediumId">
+                    Medium
+                </label>
+
+                <!-- Radio button for hot food -->
+                <label>
+                    <input type="radio"
+                        name="spiceLevel"
+                        value="hot" id="hotId">
+                    Hot
+                </label>
+
+            </section>
+
+
+            <!-- --------------------------------- -->
+            <!--            CALORIE RANGE          -->
+            <!-- --------------------------------- -->
+
+            <!-- Allow customers to select their preferred calorie range -->
+            <section class="filter-box">
+
+                <!-- Heading for calorie preferences -->
+                <h2>▤ Choose Your Calorie Range</h2>
+
+                <!-- Dropdown menu containing different calorie ranges -->
+                <select id="calorieRange">
+
+                    <!-- Show all meals regardless of calories -->
+                    <option value="all">Any Calories</option>
+
+                    <!-- Show meals below 300 calories -->
+                    <option value="low">Below 300 Calories</option>
+
+                    <!-- Show meals between 300 and 600 calories -->
+                    <option value="medium">300 - 600 Calories</option>
+
+                    <!-- Show meals above 600 calories -->
+                    <option value="high">Above 600 Calories</option>
+
+                </select>
+
+            </section>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!--           APPLY FILTERS BUTTON        -->
+        <!-- ===================================== -->
+
+        <!-- Container used to center the Apply Filters button -->
+        <div class="apply-filter-container">
+
+            <!-- Button that applies the selected dietary, spice, and calorie filters -->
+            <button type="button" id="applyFiltersBtn">
+                Apply Filters
+            </button>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!--        CHEF RECOMMENDATIONS           -->
+        <!-- ===================================== -->
+
+        <!-- Display special food recommendations selected by the chef -->
+        <section class="chef-recommendations">
+
+            <!-- Heading of the recommendations section -->
+            <h2>⭐ Chef's Special Recommendations</h2>
+
+            <!-- Container that arranges all recommendation cards -->
+            <div class="recommendations-container">
+
+
+                <!-- --------------------------------- -->
+                <!--              BAKED SALMON         -->
+                <!-- --------------------------------- -->
+
+                <!-- Card containing the baked salmon information -->
+                <div class="recommendation-card">
+
+                    <!-- Picture of baked salmon with garlic butter -->
+                    <img
+                        src="image.jpg/Baked Salmon with Garlic Butter.jpg"
+                        alt="Baked Salmon with Garlic Butter">
+
+                    <!-- Name of the recommended dish -->
+                    <h3>Baked Salmon with Garlic Butter</h3>
+
+                    <!-- Short description of the dish -->
+                    <p>
+                        Fresh salmon baked with garlic butter and herbs.
+                    </p>
+
+                    <!-- Display the allergen warning -->
+                    <p>
+
+                        <!-- Warning symbol for food allergens -->
+                        <img src="image.jpg/payAttention logo.jpg"
+                            alt="Warning">
+
+                        <!-- List the allergens in this dish -->
+                        Allergens: Fish, Dairy
+
+                    </p>
+
+                    <!-- Display the price of the dish -->
+                    <p>$18.99</p>
+
+                    <!-- Link to the food details page -->
+                    <a href="food-details.html">
+                        View Details →
+                    </a>
+
+                </div>
+
+
+                <!-- --------------------------------- -->
+                <!--       GRILLED LEMON CHICKEN       -->
+                <!-- --------------------------------- -->
+
+                <!-- Card containing the grilled chicken information -->
+                <div class="recommendation-card">
+
+                    <!-- Picture of grilled lemon herb chicken -->
+                    <img
+                        src="image.jpg/Grilled Lemon Herb Chicken.jpg"
+                        alt="Grilled Lemon Herb Chicken">
+
+                    <!-- Name of the recommended dish -->
+                    <h3>Grilled Lemon Herb Chicken</h3>
+
+                    <!-- Short description of the dish -->
+                    <p>
+                        Tender grilled chicken marinated with fresh lemon and herbs.
+                    </p>
+
+                    <!-- Display the allergen warning -->
+                    <p>
+
+                        <!-- Warning symbol for food allergens -->
+                        <img src="image.jpg/payAttention logo.jpg"
+                            alt="Warning">
+
+                        <!-- Allergen information -->
+                        Allergens: Check ingredients
+
+                    </p>
+
+                    <!-- Display the price of the dish -->
+                    <p>$15.99</p>
+
+                    <!-- Link to the food details page -->
+                    <a href="food-details.html">
+                        View Details →
+                    </a>
+
+                </div>
+
+
+                <!-- --------------------------------- -->
+                <!--          VEGETABLE STIR-FRY       -->
+                <!-- --------------------------------- -->
+
+                <!-- Card containing the vegetable stir-fry information -->
+                <div class="recommendation-card">
+
+                    <!-- Picture of vegetable stir-fry with rice -->
+                    <img
+                        src="image.jpg/Vegetable Stir-Fry with Rice.jpg"
+                        alt="Vegetable Stir-Fry with Rice">
+
+                    <!-- Name of the recommended dish -->
+                    <h3>Vegetable Stir-Fry with Rice</h3>
+
+                    <!-- Short description of the dish -->
+                    <p>
+                        Fresh mixed vegetables stir-fried and served with steamed rice.
+                    </p>
+
+                    <!-- Display the allergen warning -->
+                    <p>
+
+                        <!-- Warning symbol for food allergens -->
+                        <img src="image.jpg/payAttention logo.jpg"
+                            alt="Warning">
+
+                        <!-- Allergen information -->
+                        Allergens: Soy (if soy sauce is used)
+
+                    </p>
+
+                    <!-- Display the price of the dish -->
+                    <p>$12.99</p>
+
+                    <!-- Link to the food details page -->
+                    <a href="food-details.html">
+                        View Details →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!--               FOOD MOOD               -->
+        <!-- ===================================== -->
+
+        <!-- Allow customers to choose what type of food they feel like eating -->
+        <section class="food-mood">
+
+            <!-- Heading of the food mood quiz -->
+            <h2>❔ What Are You in the Mood For?</h2>
+
+            <!-- Container holding the four food mood choices -->
+            <div class="mood-container">
+
+
+                <!-- --------------------------------- -->
+                <!--             CHEESY FOOD           -->
+                <!-- --------------------------------- -->
+
+                <!-- Label containing the cheesy food option -->
+                <label class="mood-option">
+
+                    <!-- Radio button for choosing cheesy food -->
+                    <input type="radio" name="mood" value="cheesy" id="cheesyId">
+
+                    <!-- Picture representing cheesy food -->
+                    <img src="image.jpg/cheese.jpg"
+                        alt="Cheese">
+
+                    <!-- Text displayed beside the picture -->
+                    Something Cheesy
+
+                </label>
+
+
+                <!-- --------------------------------- -->
+                <!--              SPICY FOOD           -->
+                <!-- --------------------------------- -->
+
+                <!-- Label containing the spicy food option -->
+                <label class="mood-option">
+
+                    <!-- Radio button for choosing spicy food -->
+                    <input type="radio" name="mood" value="spicy" id="spicyId">
+
+                    <!-- Picture representing spicy food -->
+                    <img src="image.jpg/spicy.jpg"
+                        alt="Spicy Pepper">
+
+                    <!-- Text displayed beside the picture -->
+                    Something Spicy
+
+                </label>
+
+
+                <!-- --------------------------------- -->
+                <!--             HEALTHY FOOD          -->
+                <!-- --------------------------------- -->
+
+                <!-- Label containing the healthy food option -->
+                <label class="mood-option">
+
+                    <!-- Radio button for choosing healthy food -->
+                    <input type="radio" name="mood" value="healthy" id="healthySaladId">
+
+                    <!-- Picture representing healthy food -->
+                    <img src="image.jpg/salad.jpg"
+                        alt="Healthy Salad">
+
+                    <!-- Text displayed beside the picture -->
+                    Something Healthy
+
+                </label>
+
+
+                <!-- --------------------------------- -->
+                <!--             FILLING FOOD          -->
+                <!-- --------------------------------- -->
+
+                <!-- Label containing the filling food option -->
+                <label class="mood-option">
+
+                    <!-- Radio button for choosing filling food -->
+                    <input type="radio" name="mood" value="filling" id="fillingId">
+
+                    <!-- Picture representing filling food -->
+                    <img src="image.jpg/burger.jpg"
+                        alt="Burger">
+
+                    <!-- Text displayed beside the picture -->
+                    Something Filling
+
+                </label>
+
+            </div>
+
+
+            <!-- --------------------------------- -->
+            <!--          FIND MY MEAL BUTTON      -->
+            <!-- --------------------------------- -->
+
+            <!-- Button that finds a meal based on the selected mood -->
+            <button type="button" id="findMealBtn">
+                ✨ Find My Meal
+            </button>
+
+        </section>
+
+
+        <!-- ===================================== -->
+        <!--             SUGGESTED MEAL            -->
+        <!-- ===================================== -->
+
+        <!-- Display the meal suggested to the customer -->
+        <section class="suggested-meal">
+
+
+            <!-- --------------------------------- -->
+            <!--             SUCCESS ICON          -->
+            <!-- --------------------------------- -->
+
+            <!-- Green check mark showing the suggested result -->
+            <div class="suggestion-icon">
+                ✅
+            </div>
+
+
+            <!-- --------------------------------- -->
+            <!--         SUGGESTED DISH DETAILS    -->
+            <!-- --------------------------------- -->
+
+            <!-- Container holding the suggested dish information -->
+            <div class="suggestion-content">
+
+                <!-- Heading introducing the suggested dish -->
+                <h3>Your Suggested Dish:</h3>
+
+                <!-- Dish name that JavaScript can update -->
+                <h4 id="suggestedDishId">Chicken Burger</h4>
+
+                <!-- Short description of the suggested dish -->
+                <p>
+                    A delicious choice for something filling!
+                </p>
+
+            </div>
+
+
+            <!-- --------------------------------- -->
+            <!--          VIEW DETAILS LINK        -->
+            <!-- --------------------------------- -->
+
+            <!-- Link that opens the food details page -->
+            <a href="food-details.html">
+                View Details →
+            </a>
+
+
+            <!-- --------------------------------- -->
+            <!--          SUGGESTED FOOD IMAGE      -->
+            <!-- --------------------------------- -->
+
+            <!-- Display a picture of the suggested chicken burger -->
+            <img src="image.jpg/burger.jpg"
+                alt="Chicken Burger">
+
+        </section>
+
+    </main>
+
+
+    <!-- ===================================== -->
+    <!--                FOOTER                 -->
+    <!-- ===================================== -->
+
+    <!-- Footer appears at the bottom of the page -->
+    <footer>
+
+        <!-- Copyright information and restaurant message -->
+        <p>
+            © 2026 Scan & Dine | Made with Love, Just for You!
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

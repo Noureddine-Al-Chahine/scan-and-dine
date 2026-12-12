@@ -1,0 +1,844 @@
+/* ===================================== */
+/* GENERAL STYLE */
+/* ===================================== */
+
+/* Define the main colors used throughout the website */
+:root {
+    --primary: #174A68;       /* Main dark blue color */
+    --primary-dark: #123A52;  /* Darker blue color */
+    --gold: #51B8DC;          /* Light blue accent color */
+    --background: #EAF7FA;    /* Light blue page background */
+    --white: #FFFFFF;         /* White color */
+    --text: #243746;          /* Main text color */
+    --muted: #607582;         /* Gray-blue text color */
+    --border: #C7E5EC;         /* Light blue border color */
+}
+
+/* Apply these settings to every element */
+* {
+    margin: 0;                /* Remove default outside spacing */
+    padding: 0;               /* Remove default inside spacing */
+    box-sizing: border-box;   /* Include padding and border in element width */
+}
+
+/* Style the entire website */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif; /* Set the font */
+    background-color: var(--background);       /* Set page background */
+    color: var(--text);                        /* Set text color */
+    line-height: 1.6;                          /* Add space between text lines */
+}
+
+
+/* ===================================== */
+/* NAVIGATION BAR */
+/* ===================================== */
+
+/* Style the navigation header */
+.navbar {
+    background-color: #D5F0F5;       /* Set navbar background */
+    border-bottom: 1px solid var(--border); /* Add bottom border */
+    padding: 10px 40px;              /* Add inside spacing */
+
+    display: flex;                   /* Arrange elements in a row */
+    justify-content: space-between;  /* Put logo and links on opposite sides */
+    align-items: center;             /* Align elements vertically */
+}
+
+/* Arrange the brand elements */
+.brand {
+    display: flex;           /* Use flexbox */
+    align-items: center;     /* Center elements vertically */
+}
+
+/* Arrange the logo */
+.logo {
+    display: flex;           /* Use flexbox */
+    align-items: center;     /* Align logo vertically */
+}
+
+/* Set the logo image size */
+.logo-icon {
+    width: 190px;            /* Set logo width */
+    height: 75px;            /* Set logo height */
+    object-fit: contain;    /* Show the complete image */
+}
+
+/* Arrange navigation links horizontally */
+.nav-links {
+    display: flex;           /* Put links in one row */
+    align-items: center;     /* Align links vertically */
+    gap: 30px;                /* Add space between links */
+}
+
+/* Style navigation links */
+.nav-links a {
+    text-decoration: none;   /* Remove underline */
+    color: var(--text);      /* Set link color */
+    font-size: 18px;         /* Set text size */
+    font-weight: 600;        /* Make text bold */
+    transition: color 0.3s;  /* Make color change smooth */
+}
+
+/* Change link color when hovering */
+.nav-links a:hover {
+    color: var(--gold);      /* Change link color */
+}
+
+
+/* ===================================== */
+/* WELCOME SECTION - HOME PAGE */
+/* ===================================== */
+
+/* Arrange welcome image and text */
+.welcome-section {
+    max-width: 1250px;       /* Set maximum section width */
+    margin: 50px auto;       /* Center section and add outside spacing */
+    padding: 0 40px;         /* Add horizontal spacing */
+
+    display: flex;           /* Arrange image and text in a row */
+    align-items: center;     /* Align them vertically */
+    justify-content: space-between; /* Separate image and text */
+    gap: 50px;               /* Add space between image and text */
+}
+
+/* Set the welcome image container */
+.welcome-image {
+    flex: 1;                 /* Take half of available space */
+    min-width: 0;             /* Allow container to become smaller */
+}
+
+/* Style the welcome picture */
+.welcome-image img {
+    width: 100%;             /* Fill the container width */
+    height: 430px;           /* Set image height */
+    object-fit: cover;      /* Fill the area without stretching */
+    border-radius: 20px;    /* Round image corners */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10); /* Add shadow */
+    transition: transform 0.3s; /* Make hover effect smooth */
+}
+
+/* Enlarge the image slightly when hovering */
+.welcome-image img:hover {
+    transform: scale(1.02); /* Increase image size slightly */
+}
+
+/* Set the welcome text container */
+.welcome-content {
+    flex: 1;                 /* Take half of available space */
+    min-width: 0;             /* Prevent overflow */
+}
+
+/* Style the welcome heading */
+.welcome-content h2 {
+    color: var(--primary);   /* Set heading color */
+    font-size: 38px;         /* Set heading size */
+    line-height: 1.3;        /* Set heading line spacing */
+    margin-bottom: 20px;     /* Add space below heading */
+}
+
+/* Style welcome paragraph */
+.welcome-content p {
+    color: var(--muted);     /* Set paragraph color */
+    font-size: 16px;         /* Set paragraph size */
+    margin-bottom: 25px;     /* Add space below paragraph */
+}
+
+/* Style welcome buttons */
+.welcome-content button {
+    background-color: #269FC8; /* Set button background */
+    color: var(--white);       /* Set button text color */
+    border: none;              /* Remove border */
+    border-radius: 10px;       /* Round button corners */
+    padding: 14px 20px;        /* Add inside spacing */
+    font-size: 15px;           /* Set text size */
+    font-weight: bold;         /* Make text bold */
+    margin-right: 8px;         /* Add space between buttons */
+    cursor: pointer;           /* Show pointer when hovering */
+}
+
+/* Change button color when hovering */
+.welcome-content button:hover {
+    background-color: var(--primary); /* Change background */
+}
+
+
+/* ===================================== */
+/* SPECIAL OFFERS SECTION */
+/* ===================================== */
+
+/* Style the main offers section */
+.special-offers {
+    max-width: 1250px;       /* Set maximum width */
+    margin: 70px auto;       /* Center section and add spacing */
+    padding: 0 40px;         /* Add horizontal spacing */
+}
+
+/* Style the offers heading */
+.section-title {
+    text-align: center;      /* Center the heading */
+    color: var(--primary);   /* Set heading color */
+    font-size: 32px;         /* Set heading size */
+    margin-bottom: 35px;     /* Add space below heading */
+}
+
+/* ===================================== */
+/* OFFERS CONTAINER */
+/* ===================================== */
+
+/* Arrange offer cards in one row */
+.offers-container {
+    display: flex;           /* Use flexbox */
+    gap: 25px;               /* Add space between cards */
+}
+
+/* ===================================== */
+/* OFFER CARDS */
+/* ===================================== */
+
+/* Style each offer card */
+.offer-card {
+    flex: 1;                 /* Give cards equal space */
+    min-width: 0;            /* Prevent overflow */
+    background-color: var(--white); /* Set white background */
+    border: 1px solid var(--border); /* Add border */
+    border-radius: 18px;     /* Round card corners */
+    overflow: hidden;        /* Hide content outside corners */
+    padding-bottom: 20px;    /* Add space at the bottom */
+    box-shadow: 0 5px 15px rgba(23, 74, 104, 0.07); /* Add shadow */
+    transition: transform 0.3s; /* Make hover smooth */
+}
+
+/* Move card slightly up when hovering */
+.offer-card:hover {
+    transform: translateY(-5px); /* Move card upward */
+}
+
+/* Set offer picture size */
+.offer-card img {
+    width: 100%;             /* Fill card width */
+    height: 220px;           /* Set image height */
+    object-fit: cover;      /* Fill image area */
+}
+
+/* Style food names */
+.offer-card h3 {
+    color: var(--primary);   /* Set heading color */
+    font-size: 20px;         /* Set heading size */
+    margin: 18px 15px 10px;  /* Add spacing */
+}
+
+/* Style food descriptions */
+.offer-card p {
+    color: var(--muted);     /* Set paragraph color */
+    font-size: 14px;         /* Set paragraph size */
+    margin: 0 15px 12px;     /* Add spacing */
+}
+
+/* Style food prices */
+.offer-card .price {
+    color: #187FA5;          /* Set price color */
+    font-size: 22px;         /* Set price size */
+    font-weight: bold;       /* Make price bold */
+    margin-top: 15px;        /* Add space above price */
+}
+
+
+
+
+
+
+                                    /* ===================================== */
+                                    /* SMART MENU PAGE */
+                                    /* ===================================== */
+
+/* Set the main content width */
+.smart-menu-page main {
+    max-width: 1250px;       /* Limit content width */
+    margin: 30px auto;       /* Center main content */
+    padding: 0 30px;         /* Add horizontal spacing */
+}
+
+/* ===================================== */
+/* PAGE INTRODUCTION */
+/* ===================================== */
+
+/* Center the introduction section */
+.dietary-intro {
+    text-align: center;      /* Center all text */
+    margin: 25px auto 35px;  /* Add outside spacing */
+}
+
+/* Style the SMART MENU text */
+.dietary-intro p:first-child {
+    color: var(--gold);      /* Set text color */
+    font-size: 15px;         /* Set text size */
+    font-weight: bold;       /* Make text bold */
+    letter-spacing: 2px;     /* Add space between letters */
+}
+
+/* Style the main introduction heading */
+.dietary-intro h1 {
+    color: var(--primary);   /* Set heading color */
+    font-size: 34px;         /* Set heading size */
+    margin: 8px 0;           /* Add vertical spacing */
+}
+
+/* Style the introduction description */
+.dietary-intro p:last-child {
+    color: var(--muted);     /* Set paragraph color */
+    font-size: 15px;         /* Set paragraph size */
+}
+
+
+/* ===================================== */
+/* FILTERS CONTAINER */
+/* ===================================== */
+
+/* Arrange all three filter boxes in one row */
+.filters-container {
+    display: flex;                    /* Put boxes in a row */
+    justify-content: space-between;   /* Separate boxes */
+    align-items: stretch;             /* Make boxes equal height */
+    gap: 15px;                        /* Add space between boxes */
+    margin-bottom: 20px;              /* Add space below filters */
+}
+
+/* Style each filter box */
+.filter-box {
+    flex: 1;                          /* Give boxes equal width */
+    min-width: 0;                     /* Prevent overflow */
+    background-color: var(--white);   /* Set white background */
+    border: 1px solid var(--border);  /* Add border */
+    border-radius: 12px;              /* Round corners */
+    padding: 18px;                    /* Add inside spacing */
+    box-shadow: 0 4px 12px rgba(23, 74, 104, 0.06); /* Add shadow */
+}
+
+/* Style filter headings */
+.filter-box h2 {
+    color: var(--primary);   /* Set heading color */
+    font-size: 17px;         /* Set heading size */
+    margin-bottom: 12px;     /* Add space below heading */
+}
+
+/* Style filter labels */
+.filter-box label {
+    display: inline-block;   /* Allow labels beside each other */
+    font-size: 13px;          /* Set text size */
+    color: var(--text);       /* Set text color */
+    margin: 5px 5px 5px 0;   /* Add spacing */
+}
+
+/* Style checkboxes and radio buttons */
+.filter-box input {
+    accent-color: var(--gold); /* Change input color */
+    cursor: pointer;           /* Show pointer */
+}
+
+/* Style the calorie selection menu */
+#calorieRange {
+    width: 100%;               /* Fill available width */
+    padding: 10px;              /* Add inside spacing */
+    border: 1px solid var(--border); /* Add border */
+    border-radius: 8px;         /* Round corners */
+    background-color: var(--white); /* Set background */
+    color: var(--text);         /* Set text color */
+    font-size: 14px;            /* Set text size */
+}
+
+
+/* ===================================== */
+/* APPLY FILTERS BUTTON */
+/* ===================================== */
+
+/* Center the Apply Filters button */
+.apply-filter-container {
+    display: flex;              /* Use flexbox */
+    justify-content: center;    /* Center button */
+    margin: 20px 0 35px;         /* Add spacing */
+}
+
+/* Style Apply Filters button */
+#applyFilters {
+    background-color: #269FC8;  /* Set button background */
+    color: var(--white);        /* Set button text color */
+    border: none;               /* Remove border */
+    border-radius: 10px;        /* Round corners */
+    padding: 13px 65px;         /* Set button size */
+    font-size: 16px;            /* Set text size */
+    font-weight: bold;          /* Make text bold */
+    cursor: pointer;            /* Show pointer */
+    transition: background-color 0.3s; /* Smooth hover */
+}
+
+/* Change button background when hovering */
+#applyFilters:hover {
+    background-color: var(--primary); /* Change background */
+}
+
+
+/* ===================================== */
+/* CHEF RECOMMENDATIONS */
+/* ===================================== */
+
+/* Add spacing around recommendations */
+.chef-recommendations {
+    margin: 30px auto;         /* Center section and add spacing */
+}
+
+/* Style recommendations heading */
+.chef-recommendations > h2 {
+    text-align: center;        /* Center heading */
+    color: var(--primary);     /* Set heading color */
+    font-size: 23px;           /* Set heading size */
+    margin-bottom: 20px;       /* Add space below heading */
+}
+
+/* Arrange recommendation cards in a row */
+.recommendations-container {
+    display: flex;             /* Use flexbox */
+    justify-content: center;   /* Center cards */
+    gap: 20px;                 /* Add space between cards */
+}
+
+/* Style individual recommendation cards */
+.recommendation-card {
+    flex: 1;                   /* Give cards equal width */
+    min-width: 0;              /* Prevent overflow */
+    background-color: var(--white); /* Set white background */
+    border: 1px solid var(--border); /* Add border */
+    border-radius: 15px;       /* Round corners */
+    overflow: hidden;          /* Hide overflowing content */
+    padding: 12px;             /* Add inside spacing */
+    text-align: center;        /* Center card content */
+    box-shadow: 0 5px 15px rgba(23, 74, 104, 0.07); /* Add shadow */
+    transition: transform 0.3s; /* Smooth hover effect */
+}
+
+/* Move recommendation cards when hovering */
+.recommendation-card:hover {
+    transform: translateY(-5px); /* Move card upward */
+}
+
+/* Style the main food pictures */
+.recommendation-card > img:first-child {
+    width: 100%;               /* Fill card width */
+    height: 180px;             /* Set picture height */
+    object-fit: cover;         /* Fill image area */
+    border-radius: 10px;       /* Round image corners */
+}
+
+/* Style recommendation food names */
+.recommendation-card h3 {
+    color: var(--primary);     /* Set heading color */
+    font-size: 17px;           /* Set heading size */
+    margin: 12px 0;            /* Add vertical spacing */
+}
+
+/* Style recommendation descriptions */
+.recommendation-card p {
+    color: var(--muted);       /* Set paragraph color */
+    font-size: 13px;           /* Set paragraph size */
+    margin: 8px 0;             /* Add spacing */
+}
+
+/* Make allergen warning pictures small */
+.recommendation-card p img {
+    width: 16px;               /* Set small image width */
+    height: 16px;              /* Set small image height */
+    object-fit: contain;       /* Show complete warning image */
+    vertical-align: middle;    /* Align image with text */
+}
+
+/* Style the food prices */
+.recommendation-card p:nth-last-of-type(1) {
+    color: var(--primary);     /* Set price color */
+    font-size: 17px;           /* Set price size */
+    font-weight: bold;         /* Make price bold */
+}
+
+/* Style View Details links */
+.recommendation-card a {
+    display: block;            /* Make link a block */
+    background-color: #269FC8; /* Set button background */
+    color: var(--white);       /* Set text color */
+    text-decoration: none;     /* Remove underline */
+    padding: 10px;             /* Add inside spacing */
+    border-radius: 8px;        /* Round corners */
+    font-size: 14px;           /* Set text size */
+    font-weight: bold;         /* Make text bold */
+    margin-top: 10px;           /* Add space above link */
+    transition: background-color 0.3s; /* Smooth hover */
+}
+
+/* Change link background when hovering */
+.recommendation-card a:hover {
+    background-color: var(--primary); /* Change background */
+}
+
+
+/* ===================================== */
+/* FOOD MOOD SECTION */
+/* ===================================== */
+
+/* Style the food mood section */
+.food-mood {
+    margin: 40px auto;         /* Center and add spacing */
+    text-align: center;        /* Center content */
+}
+
+/* Style the food mood heading */
+.food-mood h2 {
+    color: var(--primary);     /* Set heading color */
+    font-size: 23px;           /* Set heading size */
+    margin-bottom: 20px;       /* Add space below heading */
+}
+
+/* Arrange mood choices in one row */
+.mood-container {
+    display: flex;             /* Use flexbox */
+    justify-content: space-between; /* Separate choices */
+    gap: 15px;                 /* Add space between choices */
+}
+
+/* Style each mood option */
+.mood-option {
+    flex: 1;                   /* Give options equal width */
+    min-width: 0;              /* Prevent overflow */
+    background-color: var(--white); /* Set background */
+    border: 1px solid var(--border); /* Add border */
+    border-radius: 12px;       /* Round corners */
+    padding: 15px;             /* Add inside spacing */
+    display: flex;             /* Use flexbox */
+    flex-direction: column;    /* Arrange content vertically */
+    align-items: center;       /* Center content */
+    gap: 8px;                  /* Add space between elements */
+    color: var(--text);        /* Set text color */
+    font-size: 14px;           /* Set text size */
+    cursor: pointer;           /* Show pointer */
+    transition: transform 0.3s; /* Smooth hover effect */
+}
+
+/* Move mood option slightly upward when hovering */
+.mood-option:hover {
+    transform: translateY(-4px); /* Move option upward */
+}
+
+/* Set mood pictures size */
+.mood-option img {
+    width: 65px;               /* Set image width */
+    height: 55px;              /* Set image height */
+    object-fit: contain;       /* Show complete image */
+}
+
+/* Style mood radio buttons */
+.mood-option input {
+    accent-color: var(--gold); /* Change radio button color */
+}
+
+
+/* ===================================== */
+/* FIND MY MEAL BUTTON */
+/* ===================================== */
+
+/* Style the Find My Meal button */
+#findMeal {
+    background-color: #269FC8; /* Set button background */
+    color: var(--white);       /* Set text color */
+    border: none;              /* Remove border */
+    border-radius: 10px;       /* Round corners */
+    padding: 12px 45px;        /* Set button size */
+    font-size: 15px;           /* Set text size */
+    font-weight: bold;         /* Make text bold */
+    margin-top: 20px;          /* Add space above button */
+    cursor: pointer;           /* Show pointer */
+    transition: background-color 0.3s; /* Smooth hover */
+}
+
+/* Change button color when hovering */
+#findMeal:hover {
+    background-color: var(--primary); /* Change background */
+}
+
+
+/* ===================================== */
+/* SUGGESTED MEAL */
+/* ===================================== */
+
+/* Arrange suggested meal information horizontally */
+.suggested-meal {
+    display: flex;             /* Use flexbox */
+    align-items: center;       /* Align content vertically */
+    gap: 18px;                 /* Add space between elements */
+    background-color: var(--white); /* Set background */
+    border: 1px solid var(--border); /* Add border */
+    border-radius: 12px;       /* Round corners */
+    padding: 18px;             /* Add inside spacing */
+    margin: 35px auto;         /* Center and add spacing */
+    box-shadow: 0 4px 12px rgba(23, 74, 104, 0.06); /* Add shadow */
+}
+
+/* Set the success icon size */
+.suggestion-icon {
+    font-size: 28px;           /* Make icon bigger */
+}
+
+/* Allow suggestion information to use available space */
+.suggestion-content {
+    flex: 1;                   /* Take remaining space */
+}
+
+/* Style suggested meal heading */
+.suggestion-content h3 {
+    color: var(--primary);     /* Set heading color */
+    font-size: 16px;           /* Set heading size */
+}
+
+/* Style suggested dish name */
+.suggestion-content h4 {
+    color: var(--primary-dark); /* Set dish name color */
+    font-size: 17px;            /* Set dish name size */
+}
+
+/* Style suggested meal description */
+.suggestion-content p {
+    color: var(--muted);       /* Set paragraph color */
+    font-size: 13px;           /* Set paragraph size */
+}
+
+/* Style View Details link */
+.suggested-meal a {
+    background-color: #269FC8; /* Set link background */
+    color: var(--white);       /* Set link text color */
+    text-decoration: none;     /* Remove underline */
+    padding: 10px 18px;        /* Add inside spacing */
+    border-radius: 8px;        /* Round corners */
+    font-size: 13px;           /* Set text size */
+}
+
+/* Set suggested food picture size */
+.suggested-meal > img {
+    width: 85px;               /* Set image width */
+    height: 75px;              /* Set image height */
+    object-fit: cover;         /* Fill image area */
+    border-radius: 10px;       /* Round image corners */
+}
+
+
+/* ===================================== */
+/* FOOTER */
+/* ===================================== */
+
+/* Style the footer of the website */
+footer {
+    background-color: var(--primary); /* Set footer background */
+    color: var(--white);              /* Set footer text color */
+    text-align: center;               /* Center footer text */
+    padding: 25px;                    /* Add inside spacing */
+    margin-top: 80px;                 /* Add space above footer */
+    font-size: 14px;                  /* Set text size */
+}
+
+/* Give Smart Menu footer its specific background */
+.smart-menu-page footer {
+    background-color: var(--primary-dark); /* Set darker background */
+    color: var(--white);                   /* Set text color */
+    text-align: center;                    /* Center text */
+    padding: 22px;                         /* Add inside spacing */
+    margin-top: 40px;                      /* Add space above footer */
+    font-size: 14px;                       /* Set text size */
+}
+
+
+/* ===================================== */
+/* TABLET SCREEN */
+/* ===================================== */
+
+/* Apply these styles when screen width is 900px or less */
+@media (max-width: 900px) {
+
+    /* Put welcome image and text vertically */
+    .welcome-section {
+        flex-direction: column; /* Change direction to column */
+        gap: 30px;               /* Add space between elements */
+    }
+
+    /* Reduce welcome image height */
+    .welcome-image img {
+        height: 380px;           /* Set smaller image height */
+    }
+
+    /* Center welcome text */
+    .welcome-content {
+        text-align: center;      /* Center text */
+    }
+
+    /* Allow offer cards to move to another row */
+    .offers-container {
+        flex-wrap: wrap;         /* Allow wrapping */
+    }
+
+    /* Make offer cards take approximately half the row */
+    .offer-card {
+        flex: 1 1 45%;           /* Set flexible card width */
+    }
+
+    /* Allow filter boxes to move to another row */
+    .filters-container {
+        flex-wrap: wrap;         /* Allow wrapping */
+    }
+
+    /* Set filter boxes width */
+    .filter-box {
+        flex: 1 1 45%;           /* Make boxes take half the row */
+    }
+
+    /* Allow recommendation cards to move to another row */
+    .recommendations-container {
+        flex-wrap: wrap;         /* Allow wrapping */
+    }
+
+    /* Set recommendation card width */
+    .recommendation-card {
+        flex: 1 1 45%;           /* Make cards take half the row */
+    }
+}
+
+
+/* ===================================== */
+/* MOBILE SCREEN */
+/* ===================================== */
+
+/* Apply these styles when screen width is 600px or less */
+@media (max-width: 600px) {
+
+    /* Arrange navbar vertically */
+    .navbar {
+        flex-direction: column; /* Put logo above links */
+        gap: 12px;               /* Add space between them */
+        padding: 15px 20px;      /* Reduce navbar spacing */
+    }
+
+    /* Reduce logo size */
+    .logo-icon {
+        width: 170px;            /* Set smaller width */
+        height: 65px;            /* Set smaller height */
+    }
+
+    /* Center navigation links */
+    .nav-links {
+        justify-content: center; /* Center links */
+        gap: 25px;                /* Add space between links */
+    }
+
+    /* Reduce navigation text size */
+    .nav-links a {
+        font-size: 15px;         /* Set smaller text */
+    }
+
+    /* Reduce welcome section spacing */
+    .welcome-section {
+        padding: 0 20px;         /* Reduce horizontal spacing */
+        margin: 30px auto;       /* Reduce outside spacing */
+    }
+
+    /* Set welcome image size */
+    .welcome-image img {
+        width: 100%;             /* Fill available width */
+        height: 280px;           /* Reduce image height */
+    }
+
+    /* Reduce welcome heading size */
+    .welcome-content h2 {
+        font-size: 28px;         /* Set smaller heading */
+    }
+
+    /* Make welcome buttons full width */
+    .welcome-content button {
+        width: 100%;             /* Fill available width */
+        margin: 5px 0;           /* Add vertical spacing */
+    }
+
+    /* Reduce offers section spacing */
+    .special-offers {
+        padding: 0 20px;         /* Reduce horizontal padding */
+        margin: 45px auto;       /* Reduce outside spacing */
+    }
+
+    /* Reduce offers heading size */
+    .section-title {
+        font-size: 26px;         /* Set smaller heading */
+    }
+
+    /* Arrange offer cards vertically */
+    .offers-container {
+        flex-direction: column;  /* Put cards below each other */
+    }
+
+    /* Make offer cards full width */
+    .offer-card {
+        width: 100%;             /* Fill available width */
+    }
+
+    /* Set mobile food picture height */
+    .offer-card img {
+        width: 100%;             /* Fill card width */
+        height: 230px;           /* Set image height */
+    }
+
+    /* Reduce Smart Menu main spacing */
+    .smart-menu-page main {
+        padding: 0 15px;         /* Reduce horizontal padding */
+    }
+
+    /* Reduce introduction heading size */
+    .dietary-intro h1 {
+        font-size: 27px;         /* Set smaller heading */
+    }
+
+    /* Arrange filter boxes vertically */
+    .filters-container {
+        flex-direction: column; /* Put boxes below each other */
+    }
+
+    /* Make filter boxes full width */
+    .filter-box {
+        width: 100%;             /* Fill available width */
+    }
+
+    /* Arrange recommendation cards vertically */
+    .recommendations-container {
+        flex-direction: column; /* Put cards below each other */
+    }
+
+    /* Make recommendation cards full width */
+    .recommendation-card {
+        width: 100%;             /* Fill available width */
+    }
+
+    /* Adjust recommendation pictures */
+    .recommendation-card > img:first-child {
+        height: 220px;           /* Increase picture height */
+    }
+
+    /* Allow mood choices to move to another row */
+    .mood-container {
+        flex-wrap: wrap;         /* Allow wrapping */
+    }
+
+    /* Make mood options take approximately half the row */
+    .mood-option {
+        flex: 1 1 40%;           /* Set flexible width */
+    }
+
+    /* Allow suggested meal content to wrap */
+    .suggested-meal {
+        flex-wrap: wrap;         /* Allow elements to move */
+    }
+
+    /* Set minimum width for suggestion information */
+    .suggestion-content {
+        min-width: 150px;        /* Prevent content from becoming too narrow */
+    }
+}
