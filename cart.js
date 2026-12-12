@@ -19,10 +19,11 @@ function displayCart() {
         foodDiv.className = "cart-item";
 
         // Correct the image path for the cart folder
-        let imagePath = "../food-details/" + item.image;
+       
+        let imagePath = item.image;
 
         // Get the selected customization names
-        let extras = item.extras.map(function(extra) {
+        let extras = (item.extras || []).map(function(extra) {
             return extra.name;
         }).join(", ");
 
@@ -64,5 +65,13 @@ document.getElementById("confirmOrder").addEventListener("click", function () {
     localStorage.setItem("orders", JSON.stringify(orders));
     localStorage.setItem("currentOrderId", id);
     localStorage.removeItem("cart");
-    window.location.href = "tracking.html";
+    const items = cart.map(function (i) {
+    return [i.name, i.quantity, i.total.toFixed(2), i.image,
+            (i.extras || []).map(function (e) { return e.name; }).join(",")].join(";");
+}).join("|");
+
+window.location.href = "order-summary.html?order=" + id +
+    "&table=" + table +
+    "&total=" + total.toFixed(2) +
+    "&items=" + encodeURIComponent(items);
 });

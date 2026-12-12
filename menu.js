@@ -162,7 +162,7 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-let cartKey = "scanAndDineCart";
+let cartKey = "cart";
 
 function loadCart() {
     try {
@@ -204,27 +204,20 @@ function saveCart(cart) {
 
 function addToCart(index) {
     let dish = dishes[index];
+    let price = parseFloat(dish.price);   // "19.00$" becomes 19
     let cart = loadCart();
-    let found = false;
-
-    for (let i = 0; i < cart.length; i++) {
-        if (cart[i].name === dish.name) {
-            cart[i].quantity = cart[i].quantity + 1;
-            found = true;
-        }
-    }
-
-    if (found === false) {
-        cart.push({
-            name: dish.name,
-            price: dish.price,
-            image: dish.image,
-            quantity: 1
-        });
+    let found = cart.find(function (i) {
+        return i.name === dish.name && (!i.extras || i.extras.length === 0);
+    });
+    if (found) {
+        found.quantity++;
+        found.total = found.quantity * price;
+    } else {
+        cart.push({ name: dish.name, image: dish.image, price: price,
+                    quantity: 1, extras: [], total: price });
     }
     saveCart(cart);
 }
-
 searchInput.addEventListener("input", renderDishes);
 
 let catButtons = document.querySelectorAll(".cat-btn");
