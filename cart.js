@@ -1,29 +1,16 @@
-// ==========================================
-// GET THE SAVED SHOPPING CART
-// ==========================================
-
 // Retrieve cart data from localStorage
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
 // Get the HTML element where items will appear
 let cartItems = document.getElementById("cartItems");
-
-
-// ==========================================
 // DISPLAY SHOPPING CART
-// ==========================================
-
 function displayCart() {
 
     // Clear previous cart content
     cartItems.innerHTML = "";
-
-    // Check if the cart is empty
     if (cart.length === 0) {
         cartItems.innerHTML = "<p>Your shopping cart is empty.</p>";
         return;
     }
-
     // Go through every item in the cart
     cart.forEach(function(item) {
 
@@ -33,18 +20,11 @@ function displayCart() {
         foodDiv.className = "cart-item";
     let imagePath = item.image || "";
 
-    if (imagePath.startsWith("menu-images/")) {
-    // Images saved directly from the Smart Menu
-    imagePath = "../" + imagePath;
-
-    }  else if (imagePath.startsWith("../")) {
-       // Images saved from Food Details with a relative path
-       imagePath = imagePath;
-
-    } else {
-        // Images stored inside food-details/images/
-        imagePath = "../food-details/" + imagePath;
-    }  
+if (imagePath.startsWith("../")) {
+    imagePath = imagePath.substring(3);
+} else if (imagePath.startsWith("images/")) {
+    imagePath = "food-details/" + imagePath;
+}
     // Get selected customization names
     let extras = (item.extras || []).map(function(extra) {
        return extra.name;
@@ -82,10 +62,7 @@ function displayCart() {
         // Add the food item to the page
         cartItems.appendChild(foodDiv);
 
-
-        // ==================================
         // INCREASE QUANTITY
-        // ==================================
 
         foodDiv.querySelector(".increase-btn").addEventListener("click", function() {
 
@@ -96,11 +73,8 @@ function displayCart() {
 
             saveCart();
         });
-
-
-        // ==================================
+        
         // DECREASE QUANTITY
-        // ==================================
 
         foodDiv.querySelector(".decrease-btn").addEventListener("click", function() {
 
@@ -114,11 +88,7 @@ function displayCart() {
             }
 
         });
-
-
-        // ==================================
         // REMOVE ITEM
-        // ==================================
 
         foodDiv.querySelector(".remove-btn").addEventListener("click", function() {
 
@@ -132,11 +102,7 @@ function displayCart() {
     });
 
 }
-
-
-// ==========================================
 // CALCULATE CART TOTAL
-// ==========================================
 
 function updateCartTotal() {
 
@@ -155,11 +121,7 @@ function updateCartTotal() {
     document.getElementById("grandTotal").textContent =
         "$" + subtotal.toFixed(2);
 }
-
-
-// ==========================================
 // SAVE SHOPPING CART
-// ==========================================
 
 function saveCart() {
 
@@ -172,12 +134,6 @@ function saveCart() {
     // Recalculate total
     updateCartTotal();
 }
-
-
-// ==========================================
-// CONFIRM ORDER
-
-
 // Get Confirm Order button
 let confirmOrderButton = document.getElementById("confirmOrder");
 
@@ -218,54 +174,83 @@ confirmOrderButton.addEventListener("click", function() {
 
 });
 
-    // Generate order number
-    let orderNumber = "SD-" + Date.now();
+// Get previous orders
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
 
-    // Create confirmed order object
-    let order = {
-        orderNumber: orderNumber,
-        tableNumber: Number(tableNumber),
-        items: cart,
-        total: Number(orderTotal.toFixed(2)),
-        status: "Received",
-        orderDate: new Date().toISOString()
-    };
+// Generate a numeric order ID
+let orderId = 1001;
 
-    // Save current order
-    localStorage.setItem("currentOrder", JSON.stringify(order));
-
-    // Retrieve previous orders
-    let orders = JSON.parse(localStorage.getItem("orders")) || [];
-
-    // Add the new order
-    orders.push(order);
-
-    // Save order history
-    localStorage.setItem("orders", JSON.stringify(orders));
-
-    // Clear shopping cart
-    cart = [];
-
-    localStorage.removeItem("cart");
-
-    // Update cart display
-    displayCart();
-
-    updateCartTotal();
-
-    // Confirmation message
-    alert("Order confirmed successfully! Your order number is " + orderNumber);
-
-    // Redirect to Page 6 when available
-    // window.location.href = "../order-summary/index.html";
-
+orders.forEach(function(oldOrder) {
+    if (Number(oldOrder.id) >= orderId) {
+        orderId = Number(oldOrder.id) + 1;
+    }
 });
 
+// Create the confirmed order
+let order = {
+    id: orderId,
+    table: Number(tableNumber),
+    items: cart,
+    total: Number(orderTotal.toFixed(2)),
+    status: "Received"
+};
 
-// ==========================================
-// DISPLAY CART WHEN PAGE LOADS
-// ==========================================
+// Save the order
+orders.push(order);
 
+localStorage.setItem("orders", JSON.stringify(orders));
+localStorage.setItem("currentOrder", JSON.stringify(order));
+localStorage.setItem("currentOrderId", String(orderId));
+
+// Prepare items for the Order Summary URL
+let itemsText = cart.map(function(item) {
+
+    let price = Number(item.unitPrice ?? item.price ?? item.basePrice ?? 0);
+    let itemTotal = price * item.quantity;
+
+    let extras = (item.extras || []).map(function(extra) {
+        return extra.name;
+    }).join(",");
+
+    // Convert the image path so it works from the root Order Summary page
+   let imagePath = item.image || "";
+
+if (imagePath.startsWith("../")) {
+    imagePath = imagePath.substring(3);
+} else if (imagePath.startsWith("images/")) {
+    imagePath = "food-details/" + imagePath;
+}
+
+    return [
+        item.name,
+        item.quantity,
+        itemTotal.toFixed(2),
+        imagePath,
+        extras
+    ].join(";");
+
+}).join("|");
+
+// Build the Order Summary URL
+let params = new URLSearchParams();
+
+params.set("order", orderId);
+params.set("table", tableNumber);
+params.set("total", orderTotal.toFixed(2));
+params.set("items", itemsText);
+
+// Empty the cart
+cart = [];
+localStorage.removeItem("cart");
+
+// Update the display
 displayCart();
+updateCartTotal();
 
+// Open Order Summary
+window.location.href = "Order-summary.html?" + params.toString();
+
+});
+// Display the cart when the page loads
+displayCart();
 updateCartTotal();

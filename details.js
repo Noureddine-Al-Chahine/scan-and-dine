@@ -1,17 +1,9 @@
-
-// ==========================================
-// FOOD DETAILS - SCAN & DINE
-// ==========================================
-
 let basePrice = 12.99;
 let quantity = 1;
-
 let quantityDisplay = document.getElementById("quantity");
 let totalPriceDisplay = document.getElementById("totalPrice");
-
 let increaseButton = document.getElementById("increase");
 let decreaseButton = document.getElementById("decrease");
-
 let customizationSection = document.getElementById("customizationSection");
 
 // Get the selected dish from the menu
@@ -150,13 +142,12 @@ const customizationOptions = {
 };
 
 // ==========================================
-// DISPLAY SELECTED DISH
+// DISPLAY THE SELECTED DISH
 // ==========================================
 
 if (selectedDish) {
 
-    document.getElementById("foodName").textContent =
-        selectedDish.name;
+    document.getElementById("foodName").textContent = selectedDish.name;
 
     basePrice = parseFloat(selectedDish.price);
 
@@ -169,26 +160,24 @@ if (selectedDish) {
     document.getElementById("foodIngredients").textContent =
         selectedDish.ingredients;
 
-    document.getElementById("foodImage").src =
-        selectedDish.image;
+    document.getElementById("foodImage").src = selectedDish.image;
 
-    // Display available allergen information
-    let allergensDisplay = document.getElementById("foodAllergens");
+    // Display allergens
+    let allergens = selectedDish.allergens;
 
-    if (Array.isArray(selectedDish.allergens)) {
-        allergensDisplay.textContent =
-            selectedDish.allergens.length
-                ? "Contains: " + selectedDish.allergens.join(", ")
+    if (Array.isArray(allergens)) {
+        document.getElementById("foodAllergens").textContent =
+            allergens.length > 0
+                ? "Contains: " + allergens.join(", ")
                 : "No major allergens listed.";
     } else {
-        allergensDisplay.textContent =
+        document.getElementById("foodAllergens").textContent =
             "Allergen information is not available.";
     }
 }
 
-// ==========================================
-// DISPLAY CUSTOMIZATION CHECKBOXES
-// ==========================================
+// DISPLAY CUSTOMIZATIONS
+
 
 let dishName = selectedDish
     ? selectedDish.name
@@ -196,7 +185,7 @@ let dishName = selectedDish
 
 let options = customizationOptions[dishName] || [];
 
-// Keep burger options for the original standalone burger
+// Default burger options
 if (!selectedDish) {
     options = [
         { name: "Extra Cheese", price: 1.50 },
@@ -206,124 +195,132 @@ if (!selectedDish) {
     ];
 }
 
+// Create customization checkboxes
 customizationSection.innerHTML = "<h3>Customize Your Meal</h3>";
 
 options.forEach(function(option) {
 
-    let label = document.createElement("label");
+    customizationSection.innerHTML += `
+        <label>
+            <input type="checkbox"
+                   value="${option.name}"
+                   data-price="${option.price}">
 
-    let checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = option.name;
-    checkbox.dataset.price = option.price;
+            ${option.name}
 
-    label.appendChild(checkbox);
-
-    label.appendChild(
-        document.createTextNode(" " + option.name + " ")
-    );
-
-    if (option.price > 0) {
-        let priceSpan = document.createElement("span");
-        priceSpan.className = "extra-price";
-        priceSpan.textContent = "+$" + option.price.toFixed(2);
-        label.appendChild(priceSpan);
-    }
-
-    customizationSection.appendChild(label);
+            <span class="extra-price">
+                ${option.price > 0 ? "+$" + option.price.toFixed(2) : ""}
+            </span>
+        </label>
+    `;
 });
 
+// Hide section if there are no options
 if (options.length === 0) {
     customizationSection.style.display = "none";
 } else {
     customizationSection.style.display = "";
 }
 
-// Get newly generated checkboxes
-let checkboxes = customizationSection.querySelectorAll(
-    'input[type="checkbox"]'
-);
+// GET SELECTED EXTRAS
 
-// ==========================================
-// CALCULATE TOTAL PRICE
-// ==========================================
+function getSelectedExtras() {
 
-function calculateTotal() {
+    let extras = [];
 
-    let extrasPrice = 0;
+    let checkboxes = document.querySelectorAll(
+        '#customizationSection input[type="checkbox"]:checked'
+    );
 
-    checkboxes.forEach(function(option) {
-        if (option.checked) {
-            extrasPrice += Number(option.dataset.price);
-        }
+    checkboxes.forEach(function(checkbox) {
+
+        extras.push({
+            name: checkbox.value,
+            price: Number(checkbox.dataset.price)
+        });
+
     });
 
-    let total = (basePrice + extrasPrice) * quantity;
+    return extras;
+}
+
+
+// CALCULATE THE PRICE OF SELECTED EXTRAS
+
+function getExtrasPrice() {
+
+    let total = 0;
+
+    getSelectedExtras().forEach(function(extra) {
+        total += extra.price;
+    });
+
+    return total;
+}
+// CALCULATE TOTAL
+
+function calculateTotal() {
+    let total = (basePrice + getExtrasPrice()) * quantity;
 
     totalPriceDisplay.textContent = "$" + total.toFixed(2);
 }
-
-// ==========================================
-// QUANTITY BUTTONS
-// ==========================================
-
+// Increase quantity
 increaseButton.addEventListener("click", function() {
+
     quantity++;
+
     quantityDisplay.textContent = quantity;
+
     calculateTotal();
 });
 
+// Decrease quantity
 decreaseButton.addEventListener("click", function() {
+
     if (quantity > 1) {
         quantity--;
+
         quantityDisplay.textContent = quantity;
+
         calculateTotal();
     }
 });
+// Update total when extras change
+customizationSection.addEventListener("change", calculateTotal);
 
-checkboxes.forEach(function(option) {
-    option.addEventListener("change", calculateTotal);
-});
-
-// ==========================================
 // ADD TO CART
-// ==========================================
 
 document.getElementById("addToCart").addEventListener("click", function() {
 
-    let selectedExtras = [];
-    let extrasPrice = 0;
+    // Get selected extras
+    let extras = getSelectedExtras();
 
-    checkboxes.forEach(function(option) {
-        if (option.checked) {
-            selectedExtras.push({
-                name: option.value,
-                price: Number(option.dataset.price)
-            });
+    // Calculate price of one item
+    let unitPrice = basePrice + getExtrasPrice();
 
-            extrasPrice += Number(option.dataset.price);
-        }
-    });
-
-    let unitPrice = basePrice + extrasPrice;
-
+    // Create cart item
     let cartItem = {
         name: document.getElementById("foodName").textContent.trim(),
         image: document.getElementById("foodImage").getAttribute("src"),
         basePrice: basePrice,
         unitPrice: unitPrice,
         quantity: quantity,
-        extras: selectedExtras,
+        extras: extras,
         total: unitPrice * quantity
     };
 
+    // Get existing cart
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+    // Add item to cart
     cart.push(cartItem);
 
+    // Save cart
     localStorage.setItem("cart", JSON.stringify(cart));
 
+    // Show confirmation
     alert("Your food has been added to the cart!");
 });
 
+// Calculate starting price
 calculateTotal();

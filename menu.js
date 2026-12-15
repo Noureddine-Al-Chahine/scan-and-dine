@@ -70,7 +70,7 @@ function renderDishes() {
               localStorage.setItem("selectedDish", JSON.stringify(dish));
 
               // Open Food Details page
-              window.location.href = "food-details/index.html";
+              window.location.href = "details.html";
                });
             let cartBtn = document.createElement("button");
             cartBtn.type = "button";
@@ -165,7 +165,7 @@ document.addEventListener("keydown", function (event) {
 });
 
 
-let cartKey = "scanAndDineCart";
+let cartKey = "cart";
 
 function loadCart() {
     try {
@@ -218,12 +218,15 @@ function addToCart(index) {
     }
 
     if (found === false) {
-        cart.push({
-            name: dish.name,
-            price: dish.price,
-            image: dish.image,
-            quantity: 1
-        });
+      cart.push({
+        name: dish.name,
+        price: parseFloat(dish.price),
+        unitPrice: parseFloat(dish.price),
+        image: dish.image,
+        quantity: 1,
+        extras: [],
+        total: parseFloat(dish.price)
+});
     }
     saveCart(cart);
 }

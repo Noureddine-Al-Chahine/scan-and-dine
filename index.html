@@ -1,34 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <!-- Makes the page responsive on different screen sizes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <!-- Sets the browser tab title -->
+    <title>Scan & Dine - Home</title>
+    <!-- Connects the CSS file -->
     <link rel="stylesheet" href="style.css">
+    <!-- Connects the JavaScript file and loads it after HTML parsing -->
+    <script src="home.js" defer></script>
 </head>
+
 <body>
+    <!-- Header section -->
     <header>
+        <!-- Navigation bar -->
         <nav class="navbar">
-
+            <!-- Website brand and logo -->
             <div class="brand">
+                <!-- Displays the restaurant logo -->
                 <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
-
+                <!-- Website name -->
                 <div class="logo">
                     <h1>SCAN</h1>
-                    <span>&</span>
+                    <span>&amp;</span>
                     <h1>DINE</h1>
                 </div>
             </div>
 
+            <!-- Navigation links to other pages -->
             <div class="nav-links">
+                <!-- Home page link -->
                 <a href="index.html">Home</a>
+                <!-- Menu page link -->
                 <a href="menu.html">Menu</a>
+                <!-- Dietary guide page link -->
                 <a href="smart-filters.html">Dietary Guide</a>
-                <a href="cart.html">Cart 🛒</a>
+                <!-- Cart link with the number of items -->
+                <a href="cart.html">Cart 🛒<span id="cartCount"></span></a>
+                <!-- Order tracking page link -->
                 <a href="tracking.html">Track Order</a>
+                <!-- Contact page link -->
                 <a href="contact.html">Contact</a>
             </div>
         </nav>
     </header>
+
+    <!-- Main content of the home page -->
+    <main class="ft-page">
+
+        <!-- Welcome section -->
+        <div class="page-heading">
+            <!-- Small welcome message -->
+            <p class="section-kicker">WELCOME TO SCAN &amp; DINE</p>
+            <!-- Main heading -->
+            <h2>Scan the code. Order from your seat.</h2>
+            <!-- Short description of the website -->
+            <p class="subtitle">
+                Browse the menu, check ingredients and allergens, send your order to the kitchen,
+                and follow it live until it reaches your table.
+            </p>
+        </div>
+
+        <!-- TABLE + QUICK LINKS -->
+        <!-- Section for entering and saving the table number -->
+        <section class="ft-panel">
+            <h3>Start here</h3>
+            <!-- Displays the saved table number -->
+            <p id="tableText"></p>
+            <!-- Form for entering the table number -->
+            <form id="tableForm" class="ft-row">
+                <!-- Input field for the table number -->
+                <input type="text" inputmode="numeric" id="tableInput" placeholder="Table number"
+                    aria-label="Table number">
+                <!-- Button to save the table number -->
+                <button class="ft-btn" type="submit">Save table</button>
+            </form>
+            <!-- Button to change the table number -->
+            <button id="changeTable" class="ft-btn" type="button">Change table</button>
+            <!-- Quick links to other pages -->
+            <p>
+                <a class="ft-btn" href="menu.html">Browse the menu</a>
+                <a class="ft-btn" href="smart-filters.html">Dietary guide</a>
+                <a class="ft-btn" href="tracking.html">Track an order</a>
+            </p>
+        </section>
+
+        <!-- ACTIVE ORDER (filled by home.js) -->
+        <!-- Displays the customer's active order using JavaScript -->
+        <div id="activeOrder"></div>
+
+        <!-- HOW IT WORKS -->
+        <!-- Heading for the ordering steps -->
+        <h3 class="ft-title">How it works</h3>
+        <!-- Grid containing the four steps -->
+        <div class="ft-grid">
+            <!-- First step: choosing dishes -->
+            <div class="detail-item">
+                <h3>1. Pick your dishes</h3>
+                <p>Search the <a href="menu.html">menu</a> or use the <a href="smart-filters.html">dietary guide</a> to
+                    filter by diet, spice and calories.</p>
+            </div>
+            <!-- Second step: reviewing the cart -->
+            <div class="detail-item">
+                <h3>2. Review your cart</h3>
+                <p>Check your items in the <a href="cart.html">cart</a> and enter your table number.</p>
+            </div>
+            <!-- Third step: confirming the order -->
+            <div class="detail-item">
+                <h3>3. Confirm the order</h3>
+                <p>You get an order number and a summary of everything you ordered.</p>
+            </div>
+            <!-- Fourth step: tracking the order -->
+            <div class="detail-item">
+                <h3>4. Follow it live</h3>
+                <p>Watch the status change on the <a href="tracking.html">tracking page</a> until it is served.</p>
+            </div>
+        </div>
+
+        <!-- CHEF'S PICKS (filled by home.js) -->
+        <!-- Heading for recommended dishes -->
+        <h3 class="ft-title">Chef's Recommendations</h3>
+        <!-- JavaScript displays recommended dishes inside this grid -->
+        <div id="homePicks" class="ft-grid"></div>
+
+        <!-- HELP -->
+        <!-- Customer support section -->
+        <section class="ft-panel" style="margin-top:30px">
+            <h3>Need a hand?</h3>
+            <!-- Information about customer support -->
+            <p>Ask about allergies, group seating or special requests. Our team answers within one business day.</p>
+            <!-- Link to the contact page -->
+            <p><a class="ft-btn" href="contact.html">Contact us</a></p>
+        </section>
+    </main>
+
+    <!-- Footer section -->
+    <footer>
+        <!-- Copyright message -->
+        <p>© 2026 Scan &amp; Dine | Made with Love, Just for You!</p>
+    </footer>
 </body>
+
 </html>
