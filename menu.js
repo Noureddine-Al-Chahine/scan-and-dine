@@ -66,16 +66,16 @@ function renderDishes() {
             detailsBtn.textContent = "View Details";
 
             detailsBtn.addEventListener("click", function () {
-             // Save the selected dish
-              localStorage.setItem("selectedDish", JSON.stringify(dish));
+                // Save the selected dish
+                localStorage.setItem("selectedDish", JSON.stringify(dish));
 
-              // Open Food Details page
-              window.location.href = "details.html";
-               });
+                // Open Food Details page
+                window.location.href = "details.html";
+            });
             let cartBtn = document.createElement("button");
             cartBtn.type = "button";
             cartBtn.className = "menu-btn";
-            cartBtn.textContent = "Add to Cart";
+            cartBtn.textContent = "Add";
 
             let addedSpan = document.createElement("span");
 
@@ -87,8 +87,25 @@ function renderDishes() {
                 addedSpan.textContent = getDishQuantity(dish.name) + " added";
             });
 
+            let minusBtn = document.createElement("button");
+            minusBtn.type = "button";
+            minusBtn.className = "menu-btn menu-btn-secondary menu-minus";
+            minusBtn.textContent = "Remove";
+            minusBtn.setAttribute("aria-label", "Remove one");
+
+            minusBtn.addEventListener("click", function () {
+                removeFromCart(i);
+                let qty = getDishQuantity(dish.name);
+                if (qty > 0) {
+                    addedSpan.textContent = qty + " added";
+                } else {
+                    addedSpan.textContent = "";
+                }
+            });
+
             actions.appendChild(detailsBtn);
             actions.appendChild(cartBtn);
+            actions.appendChild(minusBtn);
             actions.appendChild(addedSpan);
 
             body.appendChild(title);
@@ -98,9 +115,9 @@ function renderDishes() {
             card.appendChild(image);
             card.appendChild(body);
 
-            if (dish.category === "mains") 
+            if (dish.category === "mains")
                 mainsContainer.appendChild(card);
-            else if (dish.category === "sides") 
+            else if (dish.category === "sides")
                 sidesContainer.appendChild(card);
             else if (dish.category === "drinks")
                 drinksContainer.appendChild(card);
@@ -198,6 +215,7 @@ function getDishQuantity(dishName) {
 function saveCart(cart) {
     try {
         localStorage.setItem(cartKey, JSON.stringify(cart));
+        updateCartCount();
         return true;
     } catch (error) {
         console.error("Unable to save cart:", error);
@@ -219,15 +237,15 @@ function addToCart(index) {
     }
 
     if (found === false) {
-      cart.push({
-        name: dish.name,
-        price: parseFloat(dish.price),
-        unitPrice: parseFloat(dish.price),
-        image: dish.image,
-        quantity: 1,
-        extras: [],
-        total: parseFloat(dish.price)
-});
+        cart.push({
+            name: dish.name,
+            price: parseFloat(dish.price),
+            unitPrice: parseFloat(dish.price),
+            image: dish.image,
+            quantity: 1,
+            extras: [],
+            total: parseFloat(dish.price)
+        });
     }
     saveCart(cart);
 }
@@ -249,3 +267,41 @@ for (let i = 0; i < catButtons.length; i++) {
 }
 
 loadDishes();
+
+function updateCartCount() {
+    let badge = document.getElementById("cartCount");
+    if (badge === null) {
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    for (let i = 0; i < cart.length; i++) {
+        total = total + cart[i].quantity;
+    }
+
+    if (total > 0) {
+        badge.textContent = " (" + total + ")";
+    } else {
+        badge.textContent = "";
+    }
+}
+
+updateCartCount();
+
+function removeFromCart(index) {
+    let dish = dishes[index];
+    let cart = loadCart();
+
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === dish.name) {
+            cart[i].quantity = cart[i].quantity - 1;
+            if (cart[i].quantity <= 0) {
+                cart.splice(i, 1);    // quantity reached 0: delete the item
+            }
+            break;
+        }
+    }
+    saveCart(cart);
+}

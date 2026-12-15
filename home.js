@@ -124,9 +124,6 @@
     // Array containing the chef's recommended food items.
     const picks = [
 
-        // Food information: name, price, image, allergens, spice level, and calories.
-        { name: "Baked Salmon with Garlic Butter", price: "19.00$", image: "menu-images/baked-salmon-with-garlic-butter.webp", allergens: ["fish", "dairy"], spice: 0, calories: 520 },
-
         // Food information for chicken shawarma plate.
         { name: "Chicken Shawarma Plate", price: "10.00$", image: "menu-images/chicken-shawarma-plate.webp", allergens: ["gluten"], spice: 2, calories: 720 },
 

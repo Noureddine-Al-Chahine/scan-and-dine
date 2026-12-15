@@ -133,6 +133,7 @@ function saveCart() {
 
     // Recalculate total
     updateCartTotal();
+    updateCartCount();
 }
 // Get Confirm Order button
 let confirmOrderButton = document.getElementById("confirmOrder");
@@ -242,6 +243,7 @@ params.set("items", itemsText);
 // Empty the cart
 cart = [];
 localStorage.removeItem("cart");
+updateCartCount();
 
 // Update the display
 displayCart();
