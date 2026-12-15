@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary | Scan & Dine</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="order-summary.js" defer></script>
+</head>
+
+<!-- Start the visible page content. -->
+<body>
+
+    <!-- Header section containing the navigation bar. -->
+    <header>
+
+        <!-- Navigation bar containing the logo and page links. -->
+        <nav class="navbar">
+
+            <!-- Brand section containing the logo image and text. -->
+            <div class="brand">
+
+                <!-- Display the restaurant logo image. -->
+                <img src="logo/logo.png" alt="Knife and Fork" class="logo-icon">
+
+                <!-- Container for the restaurant name. -->
+                <div class="logo">
+
+                    <!-- Display the word SCAN. -->
+                    <h1>SCAN</h1>
+
+                    <!-- Display the ampersand symbol (&). -->
+                    <span>&amp;</span>
+
+                    <!-- Display the word DINE. -->
+                    <h1>DINE</h1>
+
+                    <!-- End of the logo container. -->
+                </div>
+
+                <!-- End of the brand section. -->
+            </div>
+
+            <!-- Container containing the navigation links. -->
+            <div class="nav-links">
+
+                <!-- Link to the home page. -->
+                <a href="index.html">Home</a>
+
+                <!-- Link to the menu page. -->
+                <a href="menu.html">Menu</a>
+
+                <!-- Link to the dietary guide page. -->
+                <a href="smart-filters.html">Dietary Guide</a>
+
+                <!-- Link to the cart page and display the cart item count. -->
+                <a href="cart.html">Cart 🛒<span id="cartCount"></span></a>
+
+                <!-- Link to the order tracking page. -->
+                <a href="tracking.html">Track Order</a>
+
+                <!-- Link to the contact page. -->
+                <a href="contact.html">Contact</a>
+
+                <!-- End of the navigation links container. -->
+            </div>
+
+            <!-- End of the navigation bar. -->
+        </nav>
+
+        <!-- End of the header section. -->
+    </header>
+
+
+    <!-- Main section containing the order summary content. -->
+    <main class="cart-container">
+
+        <!-- Container for the page heading and introduction. -->
+        <div class="page-heading">
+
+            <!-- Display the order confirmation category. -->
+            <p class="category">ORDER CONFIRMED</p>
+
+            <!-- Main heading of the page. -->
+            <h2>Order Summary</h2>
+
+            <!-- Display a message explaining that the customer can track the order. -->
+            <p class="subtitle">Keep your order number. You can follow your order on the tracking page.</p>
+
+            <!-- End of the page heading container. -->
+        </div>
+
+
+        <!-- Container that organizes the order content into two sections. -->
+        <div class="cart-layout">
+
+            <!-- LEFT SIDE: ITEMS ORDERED -->
+
+            <!-- Section displaying the items included in the order. -->
+            <section class="cart-items">
+
+                <!-- Heading for the ordered items section. -->
+                <h3>Items Ordered</h3>
+
+                <!-- JavaScript will display the ordered items inside this div. -->
+                <div id="summaryItems"></div>
+
+                <!-- End of the ordered items section. -->
+            </section>
+
+
+            <!-- RIGHT SIDE: ORDER DETAILS -->
+
+            <!-- Section displaying the order information. -->
+            <section class="order-summary">
+
+                <!-- Heading for the order details section. -->
+                <h3>Order Details</h3>
+
+                <!-- JavaScript will display the order details inside this div. -->
+                <div id="summaryInfo"></div>
+
+                <!-- End of the order details section. -->
+            </section>
+
+            <!-- End of the cart layout container. -->
+        </div>
+
+        <!-- End of the main section. -->
+    </main>
+
+
+    <!-- Footer section at the bottom of the page. -->
+    <footer>
+
+        <!-- Display the copyright message. -->
+        <p>© 2026 Scan &amp; Dine | Made with Love, Just for You!</p>
+
+        <!-- End of the footer section. -->
+    </footer>
+
+    <!-- End of the visible page content. -->
+</body>
+
+<!-- End of the HTML document. -->
+
+</html>

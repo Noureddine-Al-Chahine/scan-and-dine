@@ -66,9 +66,12 @@ function renderDishes() {
             detailsBtn.textContent = "View Details";
 
             detailsBtn.addEventListener("click", function () {
-                viewDishDetails(i);
-            });
+             // Save the selected dish
+              localStorage.setItem("selectedDish", JSON.stringify(dish));
 
+              // Open Food Details page
+              window.location.href = "details.html";
+               });
             let cartBtn = document.createElement("button");
             cartBtn.type = "button";
             cartBtn.className = "menu-btn";
@@ -206,15 +209,25 @@ function addToCart(index) {
     let dish = dishes[index];
     let price = parseFloat(dish.price);   // "19.00$" becomes 19
     let cart = loadCart();
-    let found = cart.find(function (i) {
-        return i.name === dish.name && (!i.extras || i.extras.length === 0);
-    });
-    if (found) {
-        found.quantity++;
-        found.total = found.quantity * price;
-    } else {
-        cart.push({ name: dish.name, image: dish.image, price: price,
-                    quantity: 1, extras: [], total: price });
+    let found = false;
+
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === dish.name) {
+            cart[i].quantity = cart[i].quantity + 1;
+            found = true;
+        }
+    }
+
+    if (found === false) {
+      cart.push({
+        name: dish.name,
+        price: parseFloat(dish.price),
+        unitPrice: parseFloat(dish.price),
+        image: dish.image,
+        quantity: 1,
+        extras: [],
+        total: parseFloat(dish.price)
+});
     }
     saveCart(cart);
 }
