@@ -207,6 +207,7 @@ function saveCart(cart) {
 
 function addToCart(index) {
     let dish = dishes[index];
+    let price = parseFloat(dish.price);   // "19.00$" becomes 19
     let cart = loadCart();
     let found = false;
 
@@ -230,7 +231,6 @@ function addToCart(index) {
     }
     saveCart(cart);
 }
-
 searchInput.addEventListener("input", renderDishes);
 
 let catButtons = document.querySelectorAll(".cat-btn");
