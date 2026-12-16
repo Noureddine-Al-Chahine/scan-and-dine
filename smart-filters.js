@@ -1,6 +1,6 @@
 // Needs: jQuery, menu.json (team), dietary.json (mine). Open the site with Live Server.
-$(function () { 
-   const CART_KEY = "cart";   // must be the same key the Cart page reads
+$(function () {
+  const CART_KEY = "cart";   // must be the same key the Cart page reads
 
   // Save the table number when the customer arrives from the QR code (menu.html?table=5)
   const tableParam = new URLSearchParams(window.location.search).get("table");
@@ -13,8 +13,24 @@ $(function () {
     const n = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
     $("#cartCount").text(n ? "(" + n + ")" : "");
   }
+
+  // NEW: show, on each card, how many of that dish are in the cart
+  function updateQtyBadges() {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) {}
+    $(".ft-qty").each(function () {
+      const name = $(this).data("name");
+      const item = cart.find(i => i.name === name && (!i.extras || i.extras.length === 0));
+      $(this).text(item ? item.quantity : 0);
+    });
+  }
+
   updateCartCount();
-  $(window).on("storage", updateCartCount);
+  $(window).on("storage", function () {
+    updateCartCount();
+    updateQtyBadges();
+  });
+
   let dishes = [];
   const spiceNames = ["Not spicy", "Mild", "Medium", "Hot"];
 
@@ -49,12 +65,15 @@ $(function () {
           <div>${diets}</div>
           <div>${allergens}</div>
           <small>${spiceNames[d.spice]} | ${d.calories} kcal</small>
-                    <a class="ft-btn view-details" href="details.html" data-name="${d.name}">View details</a>
+          <a class="ft-btn view-details" href="details.html" data-name="${d.name}">View details</a>
+          <button class="ft-btn remove" type="button" data-name="${d.name}">Remove</button>
           <button class="ft-btn add" type="button" data-name="${d.name}">Add to cart</button>
+          <span class="ft-qty" data-name="${d.name}" title="In your cart">0</span>
         </div>
       </article>`;
     });
     $(box).html(html || `<p class="ft-empty">No dishes match. Try removing a filter.</p>`);
+    updateQtyBadges();   // NEW: fill in the numbers after the cards are drawn
   }
 
   // Apply all filters
@@ -91,56 +110,68 @@ $(function () {
     const pick = list[Math.floor(Math.random() * list.length)];
     show("#quiz", pick ? [pick] : []);
   });
-    // Add a dish to the shared cart (same format the Cart page expects)
+
+  // Add a dish to the shared cart (same format the Cart page expects)
   $(document).on("click", ".add", function () {
     const dish = dishes.find(d => d.name === $(this).data("name"));
     const price = parseFloat(dish.price);          // "19.00$" becomes 19
     let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
     const found = cart.find(i => i.name === dish.name && (!i.extras || i.extras.length === 0));
     if (found) {
-    found.unitPrice = price;
-    found.quantity++;
-    found.total = found.quantity * found.unitPrice;
-} else {
-     cart.push({
-    name: dish.name,
-    image: dish.image,
-    basePrice: price,
-    unitPrice: price,
-    quantity: 1,
-    extras: [],
-    total: price
-});
+      found.unitPrice = price;
+      found.quantity++;
+      found.total = found.quantity * found.unitPrice;
+    } else {
+      cart.push({
+        name: dish.name,
+        image: dish.image,
+        basePrice: price,
+        unitPrice: price,
+        quantity: 1,
+        extras: [],
+        total: price
+      });
     }
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    $(this).text("Added ✓");
     updateCartCount();
+    updateQtyBadges();   // NEW: the number goes up by one
   });
-// ==========================================
-// OPEN THE SELECTED DISH DETAILS
-// ==========================================
 
-$(document).on("click", ".view-details", function(event) {
+  // Remove one of this dish from the cart
+  $(document).on("click", ".remove", function () {
+    const name = $(this).data("name");
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) {}
 
-    // Prevent the link from opening immediately
-    event.preventDefault();
+    const index = cart.findIndex(i => i.name === name && (!i.extras || i.extras.length === 0));
+    if (index === -1) return;               // not in the cart, nothing to remove
 
-    // Get the selected dish name
-    let dishName = $(this).attr("data-name");
+    const item = cart[index];
+    item.quantity--;
 
-    // Find the matching dish
-    let selectedDish = dishes.find(function(dish) {
-        return dish.name === dishName;
-    });
-
-    if (selectedDish) {
-
-        // Save the selected dish
-        localStorage.setItem("selectedDish", JSON.stringify(selectedDish));
-
-        // Open Food Details
-        window.location.href = "details.html";
+    if (item.quantity <= 0) {
+      cart.splice(index, 1);                // quantity reached 0, remove the whole line
+    } else {
+      item.total = item.quantity * item.unitPrice;
     }
 
-});
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    updateQtyBadges();   // NEW: the number goes down by one
+  });
+
+  // ==========================================
+  // OPEN THE SELECTED DISH DETAILS
+  // ==========================================
+  $(document).on("click", ".view-details", function (event) {
+    event.preventDefault();
+    let dishName = $(this).attr("data-name");
+    let selectedDish = dishes.find(function (dish) {
+      return dish.name === dishName;
+    });
+    if (selectedDish) {
+      localStorage.setItem("selectedDish", JSON.stringify(selectedDish));
+      window.location.href = "details.html";
+    }
+  });
 });
